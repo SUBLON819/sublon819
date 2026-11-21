@@ -2058,7 +2058,7 @@ export default function AdminDashboard() {
                 </div>
 
                 <div className="space-y-1">
-                  <span className="text-xs text-slate-600 font-bold block">🤳 รูปสแกนหน้า (Face Scan):</span>
+                  <span className="text-xs text-slate-600 font-bold block">🤳 รูปสแกนหน้า:</span>
                   {selectedLoanForApproval.face_image_url ? (
                     <a
                       href={selectedLoanForApproval.face_image_url}
