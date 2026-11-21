@@ -242,9 +242,9 @@ export default function ApplyPage() {
       } else if (lower.includes('พิกัด') || lower.includes('gps') || lower.includes('เปิดไม่ได้')) {
         botReply = '📍 ปัญหาพิกัด GPS: หากกดแชร์พิกัดไม่ได้ พี่ลลิลแนะนำให้คัดลอกลิงก์เว็บไซต์ไปเปิดในแอป Google Chrome หรือ Safari โดยตรง (เพราะแอป Facebook/LINE มักบล็อก GPS) หรือกดปุ่มข้ามเพื่อใช้ภาพถ่ายหน้าบ้านแทนได้ค่ะ';
       } else if (lower.includes('สแกนหน้า') || lower.includes('กล้อง') || lower.includes('ถ่ายรูป')) {
-        botReply = '📸 การถ่ายภาพคู่บัตร: ให้ถือบัตรประชาชนชิดใบหน้าในกรอบวงรีให้ชัดเจน ระบบจะจับภาพอัตโนมัติใน 3 วินาที หรือกดปุ่ม "กดถ่ายภาพทันที" ด้านล่างได้เลยค่ะ';
+        botReply = '📸 การถ่ายภาพคู่บัตร: ลูกค้าเก่าไม่ต้องถ่ายซ้ำค่ะ ส่วนลูกค้าใหม่ให้ถือบัตรประชาชนชิดใบหน้าในกรอบวงรีให้ชัดเจน ระบบจะจับภาพอัตโนมัติใน 3 วินาที หรือกดปุ่ม "กดถ่ายภาพทันที" ด้านล่างได้เลยค่ะ';
       } else if (lower.includes('ลูกค้าเก่า') || lower.includes('ประวัติ')) {
-        botReply = '👤 ลูกค้าเก่า: ระบบจะตรวจสอบเบอร์โทรศัพท์ของคุณอัตโนมัติค่ะ หากเคยสมัครแล้ว ระบบจะดึงข้อมูลชื่อและยอดเดิมมาแสดงให้ทันที สามารถเปลี่ยนธนาคารหรือแก้ไขเลขบัญชีได้เลยนะคะ';
+        botReply = '👤 ลูกค้าเก่า: ระบบจะตรวจสอบเบอร์โทรศัพท์ของคุณอัตโนมัติค่ะ หากเคยสมัครแล้ว ระบบจะดึงข้อมูลเดิมและไม่ต้องถ่ายรูปคู่บัตรซ้ำ สามารถเปลี่ยนธนาคารหรือแก้ไขเลขบัญชีได้เลยนะคะ';
       } else if (lower.includes('ติดต่อ') || lower.includes('แอดมิน') || lower.includes('line')) {
         botReply = `💬 ติดต่อแอดมิน: สามารถทักแชท LINE Official ของร้านได้ที่ LINE: ${siteConfig.line_contact} เลยค่ะ`;
       }
@@ -269,7 +269,6 @@ export default function ApplyPage() {
         .order('id', { ascending: false })
         .limit(1);
 
-      let foundOld = false;
       if (!fetchError && existingLoans && existingLoans.length > 0) {
         const oldData = existingLoans[0];
         setFormData(prev => ({
@@ -279,7 +278,6 @@ export default function ApplyPage() {
           bank_name: oldData.bank_name || prev.bank_name,
           account_number: oldData.account_number || '',
         }));
-        foundOld = true;
         setIsOldCustomer(true);
       } else {
         setIsOldCustomer(false);
@@ -325,7 +323,7 @@ export default function ApplyPage() {
     );
   };
 
-  const handlePreSubmitForm = (e) => {
+  const handlePreSubmitForm = async (e) => {
     e.preventDefault();
     const todayThai = getThaiTodayString();
 
@@ -336,6 +334,12 @@ export default function ApplyPage() {
 
     if (formData.cycle_date <= todayThai) {
       alert('กรุณากำหนดวันคืน (วันที่กำหนดคืน) ให้มากกว่าวันที่กู้ครับ');
+      return;
+    }
+
+    // 🟢 ลูกค้าเก่าไม่ต้องผ่านขั้นตอนถ่ายภาพคู่บัตรประชาชน ส่งคำขอได้ทันที
+    if (isOldCustomer) {
+      await submitLoanApplication(null);
       return;
     }
 
@@ -401,12 +405,7 @@ export default function ApplyPage() {
     }
   };
 
-  const handleFinalSubmit = async () => {
-    if (!capturedImage) {
-      alert('ยังไม่มีภาพถ่าย กรุณากดถ่ายภาพใหม่ครับ');
-      return;
-    }
-
+  const submitLoanApplication = async (imageDataUrl) => {
     const todayThai = getThaiTodayString();
     setLoading(true);
 
@@ -431,21 +430,23 @@ export default function ApplyPage() {
         fileUrl = publicUrlData.publicUrl;
       }
 
-      const faceBlobRes = await fetch(capturedImage);
-      const faceBlob = await faceBlobRes.blob();
-      const faceFileName = `face-id-${phone}-${Date.now()}.jpg`;
-      
-      const { error: faceUploadErr } = await supabase.storage
-        .from('fin-docs')
-        .upload(faceFileName, faceBlob);
+      if (imageDataUrl) {
+        const faceBlobRes = await fetch(imageDataUrl);
+        const faceBlob = await faceBlobRes.blob();
+        const faceFileName = `face-id-${phone}-${Date.now()}.jpg`;
+        
+        const { error: faceUploadErr } = await supabase.storage
+          .from('fin-docs')
+          .upload(faceFileName, faceBlob);
 
-      if (faceUploadErr) throw new Error('อัปโหลดภาพถ่ายคู่บัตรไม่สำเร็จ: ' + faceUploadErr.message);
+        if (faceUploadErr) throw new Error('อัปโหลดภาพถ่ายคู่บัตรไม่สำเร็จ: ' + faceUploadErr.message);
 
-      const { data: facePublicUrlData } = supabase.storage
-        .from('fin-docs')
-        .getPublicUrl(faceFileName);
+        const { data: facePublicUrlData } = supabase.storage
+          .from('fin-docs')
+          .getPublicUrl(faceFileName);
 
-      faceUrl = facePublicUrlData.publicUrl;
+        faceUrl = facePublicUrlData.publicUrl;
+      }
 
       // 1. บันทึกข้อมูลลงฐานข้อมูล Supabase ตามปกติ
       const { error } = await supabase.from('loans').insert([{
@@ -494,6 +495,14 @@ export default function ApplyPage() {
       alert('เกิดข้อผิดพลาดในการส่งคำขอ: ' + err.message);
       setLoading(false);
     }
+  };
+
+  const handleFinalSubmit = async () => {
+    if (!capturedImage) {
+      alert('ยังไม่มีภาพถ่าย กรุณากดถ่ายภาพใหม่ครับ');
+      return;
+    }
+    await submitLoanApplication(capturedImage);
   };
 
   if (checkingSystem) {
@@ -647,9 +656,9 @@ export default function ApplyPage() {
                     <span>ทำไมบางครั้งถึงระบุพิกัดไม่ได้?</span>
                   </p>
                   <p className="opacity-90 leading-relaxed text-slate-700">
-                    1. เปิดเว็บผ่านแอป Facebook / LINE (ทำให้ระบบบล็อกพิกัด)<br/>
-                    2. ปิดบริการระบุตำแหน่ง (Location) ในมือถือ<br/>
-                    3. เผลอกดปฏิเสธสิทธิ์ (Block) บนเบราว์เซอร์
+1. เปิดเว็บผ่านแอป Facebook / LINE (ทำให้ระบบบล็อกพิกัด)<br/>
+2. ปิดบริการระบุตำแหน่ง (Location) ในมือถือ<br/>
+3. เผลอกดปฏิเสธสิทธิ์ (Block) บนเบราว์เซอร์
                   </p>
                   <p className="pt-1 font-semibold text-amber-900">
                     👉 <b>วิธีแก้เบื้องต้น:</b> แนะนำให้คัดลอกลิงก์ไปเปิดในแอป **Google Chrome** หรือ **Safari** โดยตรงครับ
@@ -706,7 +715,7 @@ export default function ApplyPage() {
           {step === 'form' && (
             <form onSubmit={handlePreSubmitForm} className="space-y-2.5">
               <div className="text-[11px] font-bold px-3 py-2 rounded-xl border border-slate-200 bg-emerald-50 text-emerald-900 text-center">
-                {isOldCustomer ? '👤 ข้อมูลลูกค้าเก่า (ดึงข้อมูลเดิมให้ สามารถเปลี่ยนธนาคารและแก้ไขเลขบัญชีได้ทันที)' : '✨ กรอกข้อมูลกู้ & แนบเอกสารสำคัญ'}
+                {isOldCustomer ? '👤 ข้อมูลลูกค้าเก่า (ไม่ต้องถ่ายรูปคู่บัตรซ้ำ เปลี่ยนธนาคารหรือเลขบัญชีได้ทันที)' : '✨ กรอกข้อมูลกู้ & แนบเอกสารสำคัญ'}
               </div>
 
               <div className="space-y-1">
@@ -822,7 +831,7 @@ export default function ApplyPage() {
                 </div>
               ) : (
                 <div className="bg-emerald-50 border border-emerald-200 p-2 rounded-xl text-xs text-emerald-800 text-center font-bold">
-                  ✅ ลูกค้าเก่า: ดึงข้อมูลเดิมมาแสดง แต่ท่านสามารถเลือกเปลี่ยนธนาคารและแก้ไขเลขบัญชีได้ทันที
+                  ✅ ลูกค้าเก่า: ไม่ต้องถ่ายรูปคู่บัตรซ้ำ สามารถกดส่งคำขอได้ทันที
                 </div>
               )}
 
@@ -831,11 +840,26 @@ export default function ApplyPage() {
               </div>
 
               <button 
-                type="submit" 
+                type="submit"
+                disabled={loading}
                 className={`w-full py-3 ${theme.button} rounded-xl text-xs sm:text-sm font-bold shadow-md transition-all uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer`}
               >
-                <span>ถัดไป: ถ่ายภาพหน้าคู่บัตรประชาชน</span>
-                <Camera className="w-4 h-4" />
+                {loading && isOldCustomer ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>กำลังส่งคำขอ...</span>
+                  </>
+                ) : isOldCustomer ? (
+                  <>
+                    <span>ส่งคำขอกู้ทันที</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </>
+                ) : (
+                  <>
+                    <span>ถัดไป: ถ่ายภาพหน้าคู่บัตรประชาชน</span>
+                    <Camera className="w-4 h-4" />
+                  </>
+                )}
               </button>
 
               <div className="text-center text-xs text-slate-500 pt-2 border-t border-slate-100 space-y-0.5">
@@ -930,7 +954,7 @@ export default function ApplyPage() {
       </div>
 
       {/* ================= 📸 MODAL สแกนหน้าเต็มจอ ================= */}
-      {scanModalOpen && (
+      {scanModalOpen && !isOldCustomer && (
         <div className="fixed inset-0 bg-slate-950 z-50 flex flex-col items-center justify-between p-4 text-white">
           <div className="w-full max-w-md pt-4 text-center space-y-1">
             <h3 className="text-base font-black text-[#00A859]">📸 ถ่ายภาพคู่บัตรประชาชน</h3>
