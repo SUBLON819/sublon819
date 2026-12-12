@@ -43,85 +43,85 @@ export default function ReportsPage() {
 
   return (
     // เอา <Sidebar /> ออกจากตรงนี้ เหลือแค่ <main> หรือ Layout ที่ถูกต้อง
-    <main className="flex-1 p-6 md:p-8 space-y-6 overflow-y-auto">
-      <div className="flex justify-between items-center border-b border-slate-800 pb-4">
+    <main className="flex-1 p-6 md:p-8 space-y-6 overflow-y-auto bg-[#F5F2EB] text-[#450a0a]">
+      <div className="flex justify-between items-center border-b border-[#D4AF37]/60 pb-4">
         <div>
-          <h1 className="text-xl font-black text-white flex items-center gap-2">
-            <TrendingUp className="w-6 h-6 text-purple-500" />
+          <h1 className="text-xl font-black text-[#800000] flex items-center gap-2">
+            <TrendingUp className="w-6 h-6 text-[#800000]" />
             รายงานผลประกอบการประจำเดือน
           </h1>
-          <p className="text-xs text-slate-400">สรุปภาพรวมรายรับ กำไร และประวัติการทำรายการทั้งหมดของระบบ</p>
+          <p className="text-xs text-[#450a0a]/75">สรุปภาพรวมรายรับ กำไร และประวัติการทำรายการทั้งหมดของระบบ</p>
         </div>
       </div>
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-2">
-          <div className="text-xs text-slate-400 font-semibold">กำไรสะสมและดอกเบี้ยรวม</div>
-          <div className="text-2xl font-black font-mono text-purple-400">
+        <div className="bg-[#fffdf9] border-2 border-[#D4AF37] rounded-2xl p-5 space-y-2 shadow-sm">
+          <div className="text-xs text-[#800000] font-bold">กำไรสะสมและดอกเบี้ยรวม</div>
+          <div className="text-2xl font-black font-mono text-[#800000]">
             ฿{totalCollected.toLocaleString()}
           </div>
-          <p className="text-[10px] text-slate-500">รวมดอกเบี้ย ค่าปรับ และยอดค้างรอเคลียร์ที่จัดเก็บแล้ว</p>
+          <p className="text-[10px] text-[#450a0a]/65">รวมดอกเบี้ย ค่าปรับ และยอดค้างรอเคลียร์ที่จัดเก็บแล้ว</p>
         </div>
 
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-2">
-          <div className="text-xs text-slate-400 font-semibold">ยอดรับชำระเงินต้นสะสม</div>
-          <div className="text-2xl font-black font-mono text-emerald-400">
+        <div className="bg-[#fffdf9] border-2 border-[#800000]/70 rounded-2xl p-5 space-y-2 shadow-sm">
+          <div className="text-xs text-[#450a0a] font-bold">ยอดรับชำระเงินต้นสะสม</div>
+          <div className="text-2xl font-black font-mono text-[#450a0a]">
             ฿{totalPrincipalPaid.toLocaleString()}
           </div>
-          <p className="text-[10px] text-slate-500">ยอดเงินต้นรวมที่ลูกหนี้ผ่อนชำระคืนเข้ามา</p>
+          <p className="text-[10px] text-[#450a0a]/65">ยอดเงินต้นรวมที่ลูกหนี้ผ่อนชำระคืนเข้ามา</p>
         </div>
 
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-2">
-          <div className="text-xs text-slate-400 font-semibold">จำนวนรายการรับชำระทั้งหมด</div>
-          <div className="text-2xl font-black font-mono text-blue-400">
+        <div className="bg-gradient-to-br from-[#800000] to-[#450a0a] border-2 border-[#D4AF37] rounded-2xl p-5 space-y-2 shadow-sm text-[#F5F2EB]">
+          <div className="text-xs text-[#FFD700] font-bold">จำนวนรายการรับชำระทั้งหมด</div>
+          <div className="text-2xl font-black font-mono text-[#FFD700]">
             {payments.length} รายการ
           </div>
-          <p className="text-[10px] text-slate-500">ประวัติการทำรายการทั้งหมดในระบบ</p>
+          <p className="text-[10px] text-[#F5F2EB]/75">ประวัติการทำรายการทั้งหมดในระบบ</p>
         </div>
       </div>
 
       {/* Payments History Table */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
-        <h2 className="text-sm font-bold text-white flex items-center gap-2">
-          <FileText className="w-4 h-4 text-purple-400" />
+      <div className="bg-[#fffdf9] border-2 border-[#D4AF37]/70 rounded-2xl p-5 space-y-4 shadow-sm">
+        <h2 className="text-sm font-bold text-[#450a0a] flex items-center gap-2">
+          <FileText className="w-4 h-4 text-[#800000]" />
           ประวัติการรับชำระเงินล่าสุด
         </h2>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-slate-800 text-slate-400">
-                <th className="pb-3 font-semibold">วันที่ / เวลา</th>
-                <th className="pb-3 font-semibold">รหัสบิล / ลูกหนี้</th>
-                <th className="pb-3 font-semibold">ยอดรับชำระ</th>
-                <th className="pb-3 font-semibold">หมายเหตุ</th>
+              <tr className="border-b border-[#D4AF37]/60 bg-[#800000] text-[#FFD700]">
+                <th className="p-3 font-semibold rounded-tl-lg">วันที่ / เวลา</th>
+                <th className="p-3 font-semibold">รหัสบิล / ลูกหนี้</th>
+                <th className="p-3 font-semibold">ยอดรับชำระ</th>
+                <th className="p-3 font-semibold rounded-tr-lg">หมายเหตุ</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60">
+            <tbody className="divide-y divide-[#D4AF37]/30">
               {loading ? (
                 <tr>
-                  <td colSpan="4" className="text-center py-6 text-slate-500">กำลังโหลดข้อมูล...</td>
+                  <td colSpan="4" className="text-center py-6 text-[#450a0a]/50">กำลังโหลดข้อมูล...</td>
                 </tr>
               ) : payments.length === 0 ? (
                 <tr>
-                  <td colSpan="4" className="text-center py-6 text-slate-500">ไม่พบประวัติการชำระเงินในระบบ</td>
+                  <td colSpan="4" className="text-center py-6 text-[#450a0a]/50">ไม่พบประวัติการชำระเงินในระบบ</td>
                 </tr>
               ) : (
                 payments.map((p) => {
                   const targetLoan = loans.find(l => l.id === p.loan_id);
                   return (
-                    <tr key={p.id} className="hover:bg-slate-800/40">
-                      <td className="py-3 text-slate-400">
+                    <tr key={p.id} className="hover:bg-[#F5F2EB]/80 transition-colors">
+                      <td className="p-3 text-[#450a0a]/75 font-mono">
                         {new Date(p.created_at).toLocaleString('th-TH')}
                       </td>
-                      <td className="py-3 font-medium text-white">
+                      <td className="p-3 font-bold text-[#450a0a]">
                         {targetLoan ? `${targetLoan.bill_code} - ${targetLoan.full_name}` : 'ไม่ระบุข้อมูล'}
                       </td>
-                      <td className="py-3 font-mono font-bold text-emerald-400">
+                      <td className="p-3 font-mono font-bold text-[#800000]">
                         ฿{Number(p.amount || 0).toLocaleString()}
                       </td>
-                      <td className="py-3 text-slate-400">{p.note || '-'}</td>
+                      <td className="p-3 text-[#450a0a]/80">{p.note || '-'}</td>
                     </tr>
                   );
                 })
