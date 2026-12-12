@@ -12,7 +12,7 @@ export default function ApplyAdminThemePage() {
   const [settings, setSettings] = useState({
     banner_title: 'สมัครขอสินเชื่อออนไลน์ SUBLON819',
     banner_subtitle: 'อนุมัติไว ได้เงินจริง ขั้นตอนง่ายๆ ในไม่กี่นาที',
-    theme_color: 'emerald',
+    theme_color: 'crimson-gold',
     line_contact: '@306fgwvw',
     is_frontend_open: true,
   });
@@ -86,52 +86,53 @@ export default function ApplyAdminThemePage() {
     }
   };
 
-  // 🟢⚪ แมปสไตล์และสีจริงของแต่ละธีม สำหรับแสดงผล Preview (อัปเดตธีม emerald เป็นเขียว/ขาวสไตล์กสิกรไทย)
+  // 🔴🟡 แมปสไตล์และสีธีม แดง-ทอง-ครีม สำหรับแสดงผล Preview
   const getPreviewThemeClasses = (color) => {
     switch (color) {
-      case 'purple': // 💜 ธีมไทยพาณิชย์
+      case 'purple': // 🔴✨ ธีมแดงเข้ม-ทองคำอร่าม
         return {
-          bg: 'bg-gradient-to-br from-purple-950 via-slate-900 to-indigo-950 text-white',
-          badge: 'bg-amber-500 text-purple-950 font-black',
-          button: 'bg-gradient-to-r from-purple-700 to-indigo-600 text-white',
-          headerBg: 'bg-[#4B1979] text-white'
+          bg: 'bg-[#fffdf9] text-[#450a0a] border-[#D4AF37] shadow-xl',
+          badge: 'bg-[#450a0a] text-[#FFD700] border border-[#D4AF37] font-black',
+          button: 'bg-gradient-to-r from-[#450a0a] to-[#800000] text-[#FFD700] border border-[#D4AF37] font-black shadow-md',
+          headerBg: 'bg-[#450a0a] text-[#FFD700]'
         };
-      case 'pink': // 💗 ธีมชมพูออมสิน
+      case 'pink': // 🔴🌸 ธีมแดงกุหลาบ-ครีมทอง
         return {
-          bg: 'bg-white text-slate-800 border-pink-200 shadow-xl',
-          badge: 'bg-pink-600 text-white font-bold',
-          button: 'bg-gradient-to-r from-pink-600 to-rose-500 text-white shadow-md',
-          headerBg: 'bg-[#E03E82] text-white'
+          bg: 'bg-[#fffdf9] text-[#450a0a] border-[#D4AF37] shadow-xl',
+          badge: 'bg-[#800000] text-[#FFD700] font-bold',
+          button: 'bg-gradient-to-r from-[#800000] to-[#5c0e0e] text-[#FFD700] border border-[#D4AF37] shadow-md',
+          headerBg: 'bg-[#800000] text-[#FFD700]'
         };
-      case 'yellow': // 💛 ธีมกรุงศรีอยุธยา
+      case 'yellow': // 🟡🔴 ธีมทองคำ-แดงเลือดหมู
         return {
-          bg: 'bg-white text-slate-900 border-[#FFCC00]/60 shadow-xl',
-          badge: 'bg-[#FFCC00] text-[#5C3D2E] font-black',
-          button: 'bg-gradient-to-r from-[#5C3D2E] to-[#452D22] text-[#FFCC00] font-black shadow-md border border-[#FFCC00]/40',
-          headerBg: 'bg-[#5C3D2E] text-[#FFCC00]'
+          bg: 'bg-[#fffdf9] text-[#450a0a] border-[#D4AF37] shadow-xl',
+          badge: 'bg-[#D4AF37] text-[#450a0a] font-black',
+          button: 'bg-gradient-to-r from-[#800000] to-[#450a0a] text-[#FFD700] font-black shadow-md border border-[#D4AF37]',
+          headerBg: 'bg-[#450a0a] text-[#FFD700]'
         };
-      case 'BangkokBank': // 🔷 ธีมธนาคารกรุงเทพ
+      case 'BangkokBank': // 🔴🏛️ ธีมแดงเข้ม-ทองราชสำนัก
         return {
-          bg: 'bg-gradient-to-br from-blue-950 via-slate-900 to-indigo-950 text-white',
-          badge: 'bg-blue-600 text-white font-bold',
-          button: 'bg-gradient-to-r from-blue-700 to-sky-600 text-white shadow-md',
-          headerBg: 'bg-[#003366] text-white'
+          bg: 'bg-[#fffdf9] text-[#450a0a] border-[#D4AF37] shadow-xl',
+          badge: 'bg-[#800000] text-[#FFD700] font-bold',
+          button: 'bg-gradient-to-r from-[#800000] to-[#450a0a] text-[#FFD700] border border-[#D4AF37] shadow-md',
+          headerBg: 'bg-[#450a0a] text-[#FFD700]'
         };
-      case 'mystic': // 🌲✨ ธีมป่าลึกลับและแสงทอง
+      case 'mystic': // 🔴✨ ธีมแดงทองลึกลับ
         return {
-          bg: 'bg-gradient-to-br from-stone-950 via-emerald-950 to-teal-950 text-stone-100',
-          badge: 'bg-amber-500 text-stone-950 font-black',
-          button: 'bg-gradient-to-r from-amber-600 to-yellow-600 text-stone-950 font-black shadow-lg border border-amber-400/40',
-          headerBg: 'bg-[#15291F] text-amber-300 border-b border-amber-500/20'
+          bg: 'bg-[#F5F2EB] text-[#450a0a] border-[#D4AF37] shadow-xl',
+          badge: 'bg-[#450a0a] text-[#FFD700] border border-[#D4AF37] font-black',
+          button: 'bg-gradient-to-r from-[#800000] to-[#450a0a] text-[#FFD700] font-black shadow-lg border border-[#D4AF37]',
+          headerBg: 'bg-[#450a0a] text-[#FFD700] border-b border-[#D4AF37]'
         };
+      case 'crimson-gold':
       case 'kbank':
       case 'emerald':
-      default: // 🟢⚪ ธีมกสิกรไทย (เขียว/ขาว)
+      default: // 🔴🟡 ธีมแดง-ทอง-ครีม (หลัก)
         return {
-          bg: 'bg-white text-slate-800 border-emerald-200 shadow-xl',
-          badge: 'bg-[#00A859] text-white font-bold',
-          button: 'bg-gradient-to-r from-[#00A859] to-[#008f4b] text-white shadow-md font-bold',
-          headerBg: 'bg-[#00A859] text-white'
+          bg: 'bg-[#fffdf9] text-[#450a0a] border-[#D4AF37] shadow-xl',
+          badge: 'bg-[#800000] text-[#FFD700] font-bold',
+          button: 'bg-gradient-to-r from-[#800000] to-[#450a0a] text-[#FFD700] border border-[#D4AF37] shadow-md font-bold',
+          headerBg: 'bg-[#800000] text-[#FFD700]'
         };
     }
   };
@@ -140,27 +141,27 @@ export default function ApplyAdminThemePage() {
 
   if (fetching) {
     return (
-      <div className="min-h-screen bg-slate-100 flex items-center justify-center">
+      <div className="min-h-screen bg-[#F5F2EB] flex items-center justify-center text-[#450a0a]">
         <div className="text-center space-y-2">
-          <Loader2 className="w-8 h-8 animate-spin text-emerald-600 mx-auto" />
-          <p className="text-xs text-slate-500">กำลังโหลดข้อมูลการตั้งค่า...</p>
+          <Loader2 className="w-8 h-8 animate-spin text-[#800000] mx-auto" />
+          <p className="text-xs text-[#450a0a]/70">กำลังโหลดข้อมูลการตั้งค่า...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen w-full bg-gradient-to-br from-emerald-50 via-teal-50 to-slate-100 p-4 sm:p-6 font-sans text-slate-800">
+    <div className="min-h-screen w-full bg-[#F5F2EB] p-4 sm:p-6 font-sans text-[#450a0a]">
       <div className="max-w-5xl mx-auto space-y-6">
         
-        <div className="bg-gradient-to-r from-[#00A859] via-emerald-700 to-teal-800 p-6 rounded-3xl shadow-xl flex flex-col sm:flex-row justify-between items-center gap-4 text-white">
+        <div className="bg-gradient-to-r from-[#450a0a] via-[#800000] to-[#5c0e0e] border-2 border-[#D4AF37] p-6 rounded-3xl shadow-xl flex flex-col sm:flex-row justify-between items-center gap-4 text-[#F5F2EB]">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-white/20 border border-white/30 rounded-2xl flex items-center justify-center shrink-0">
-              <Globe className="w-6 h-6 text-white" />
+            <div className="w-12 h-12 bg-[#D4AF37]/20 border border-[#D4AF37] rounded-2xl flex items-center justify-center shrink-0">
+              <Globe className="w-6 h-6 text-[#FFD700]" />
             </div>
             <div>
-              <h1 className="text-xl sm:text-2xl font-black">ระบบจัดการ & ปรับแต่งหน้าบ้านสมาชิก</h1>
-              <p className="text-xs text-emerald-100">จัดการธีมสี ข้อความ และคัดลอกลิงก์ส่งให้ลูกค้า</p>
+              <h1 className="text-xl sm:text-2xl font-black text-[#FFD700]">ระบบจัดการ & ปรับแต่งหน้าบ้านสมาชิก</h1>
+              <p className="text-xs text-[#F5F2EB]/85">จัดการธีมสี ข้อความ และคัดลอกลิงก์ส่งให้ลูกค้า</p>
             </div>
           </div>
 
@@ -168,16 +169,16 @@ export default function ApplyAdminThemePage() {
             <button
               type="button"
               onClick={handleCopy}
-              className="flex-1 sm:flex-none px-4 py-2 bg-white/10 hover:bg-white/20 border border-white/30 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="flex-1 sm:flex-none px-4 py-2 bg-[#2b0505]/60 hover:bg-[#2b0505]/80 text-[#FFD700] border border-[#D4AF37] rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
-              {copied ? <Check className="w-4 h-4 text-emerald-300" /> : <Copy className="w-4 h-4" />}
+              {copied ? <Check className="w-4 h-4 text-[#FFD700]" /> : <Copy className="w-4 h-4 text-[#FFD700]" />}
               <span>{copied ? 'คัดลอกลิงก์แล้ว' : 'คัดลอกลิงก์หน้าสมัคร'}</span>
             </button>
             <a
               href="/apply"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 bg-white text-emerald-900 hover:bg-emerald-50 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md transition-colors"
+              className="px-4 py-2 bg-[#fffdf9] text-[#800000] hover:bg-[#F5F2EB] border border-[#D4AF37] rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md transition-colors"
             >
               <span>ดูหน้าเว็บจริง</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -187,68 +188,68 @@ export default function ApplyAdminThemePage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           
-          <div className="lg:col-span-2 bg-white/90 backdrop-blur-md border border-emerald-100 rounded-3xl p-6 shadow-xl space-y-6">
-            <h3 className="text-sm font-black text-slate-800 flex items-center gap-2 border-b border-emerald-100 pb-3">
-              <Palette className="w-4 h-4 text-[#00A859]" />
+          <div className="lg:col-span-2 bg-[#fffdf9] border-2 border-[#D4AF37]/70 rounded-3xl p-6 shadow-md space-y-6">
+            <h3 className="text-sm font-black text-[#450a0a] flex items-center gap-2 border-b border-[#D4AF37]/40 pb-3">
+              <Palette className="w-4 h-4 text-[#800000]" />
               <span>ตั้งค่าข้อความและธีมหน้าบ้าน</span>
             </h3>
 
             <form onSubmit={handleSave} className="space-y-4 text-xs">
               <div>
-                <label className="block text-slate-700 font-bold mb-1.5">หัวข้อแบนเนอร์หลัก</label>
+                <label className="block text-[#450a0a] font-bold mb-1.5">หัวข้อแบนเนอร์หลัก</label>
                 <input 
                   type="text"
                   value={settings.banner_title}
                   onChange={(e) => setSettings({...settings, banner_title: e.target.value})}
-                  className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#00A859] bg-slate-50 font-bold text-slate-900"
+                  className="w-full border border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#800000] bg-white font-bold text-[#450a0a]"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-700 font-bold mb-1.5">ข้อความรอง / คำโปรย</label>
+                <label className="block text-[#450a0a] font-bold mb-1.5">ข้อความรอง / คำโปรย</label>
                 <input 
                   type="text"
                   value={settings.banner_subtitle}
                   onChange={(e) => setSettings({...settings, banner_subtitle: e.target.value})}
-                  className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#00A859] bg-slate-50 text-slate-900"
+                  className="w-full border border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#800000] bg-white text-[#450a0a]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-slate-700 font-bold mb-1.5">เลือกธีมสี</label>
+                  <label className="block text-[#450a0a] font-bold mb-1.5">เลือกธีมสี</label>
                   <select
                     value={settings.theme_color}
                     onChange={(e) => setSettings({...settings, theme_color: e.target.value})}
-                    className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#00A859] bg-slate-50 font-semibold text-slate-900"
+                    className="w-full border border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#800000] bg-white font-semibold text-[#450a0a]"
                   >
-                    <option value="emerald">ธีมกสิกรไทย (เขียว / ขาว)</option>
-                    <option value="purple">ธีมไทยพาณิชย์ (ม่วง-ขาว-เหลืองทอง)</option>
-                    <option value="pink">ธีมชมพู (ออมสิน)</option>
-                    <option value="yellow">ธีมกรุงศรีอยุธยา (เหลือง-น้ำตาล)</option>
-                    <option value="BangkokBank">ธีมธนาคารกรุงเทพ (น้ำเงิน BBL)</option>
-                    <option value="mystic">ธีมป่าลึกลับและแสงทอง (Mystic)</option>
+                    <option value="crimson-gold">ธีมแดง-ทอง-ครีม (หลัก)</option>
+                    <option value="purple">ธีมแดงเข้ม-ทองคำอร่าม</option>
+                    <option value="pink">ธีมแดงกุหลาบ-ครีมทอง</option>
+                    <option value="yellow">ธีมทองคำ-แดงเลือดหมู</option>
+                    <option value="BangkokBank">ธีมแดงเข้ม-ทองราชสำนัก</option>
+                    <option value="mystic">ธีมแดงทองลึกลับ</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-slate-700 font-bold mb-1.5">LINE สำหรับติดต่อ</label>
+                  <label className="block text-[#450a0a] font-bold mb-1.5">LINE สำหรับติดต่อ</label>
                   <input 
                     type="text"
                     value={settings.line_contact}
                     onChange={(e) => setSettings({...settings, line_contact: e.target.value})}
-                    className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#00A859] bg-slate-50 font-mono text-slate-900"
+                    className="w-full border border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#800000] bg-white font-mono text-[#450a0a]"
                   />
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-slate-100 flex items-center">
-                <label className="flex items-center gap-2 cursor-pointer font-bold text-slate-700">
+              <div className="pt-2 border-t border-[#D4AF37]/40 flex items-center">
+                <label className="flex items-center gap-2 cursor-pointer font-bold text-[#450a0a]">
                   <input 
                     type="checkbox"
                     checked={settings.is_frontend_open}
                     onChange={(e) => setSettings({...settings, is_frontend_open: e.target.checked})}
-                    className="w-4 h-4 accent-[#00A859] rounded cursor-pointer"
+                    className="w-4 h-4 accent-[#800000] rounded cursor-pointer"
                   />
                   <span>เปิดฟอร์มรับสมัครออนไลน์ (สถานะเปิดใช้งาน)</span>
                 </label>
@@ -258,7 +259,7 @@ export default function ApplyAdminThemePage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="px-6 py-2.5 bg-[#00A859] hover:bg-[#008f4b] text-white font-bold rounded-xl shadow-md transition-colors cursor-pointer flex items-center gap-2"
+                  className="px-6 py-2.5 bg-[#800000] hover:bg-[#450a0a] text-[#FFD700] border border-[#D4AF37] font-bold rounded-xl shadow-md transition-colors cursor-pointer flex items-center gap-2"
                 >
                   {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                   <span>{loading ? 'กำลังบันทึก...' : 'บันทึกการตั้งค่า'}</span>
@@ -268,13 +269,13 @@ export default function ApplyAdminThemePage() {
           </div>
 
           {/* 📱 ตัวอย่างหน้าเว็บ (Preview) ดึงธีมจริงมาแสดงผล */}
-          <div className="bg-white/90 backdrop-blur-md border border-emerald-100 rounded-3xl p-6 shadow-xl space-y-4 flex flex-col">
-            <h3 className="text-sm font-black text-slate-800 flex items-center gap-2 border-b border-emerald-100 pb-3">
-              <Smartphone className="w-4 h-4 text-[#00A859]" />
+          <div className="bg-[#fffdf9] border-2 border-[#D4AF37]/70 rounded-3xl p-6 shadow-md space-y-4 flex flex-col">
+            <h3 className="text-sm font-black text-[#450a0a] flex items-center gap-2 border-b border-[#D4AF37]/40 pb-3">
+              <Smartphone className="w-4 h-4 text-[#800000]" />
               <span>ตัวอย่างหน้าเว็บ (Preview)</span>
             </h3>
 
-            <div className={`flex-1 ${themeClasses.bg} rounded-2xl overflow-hidden flex flex-col border-4 border-slate-800 shadow-inner min-h-[280px] transition-all duration-300`}>
+            <div className={`flex-1 ${themeClasses.bg} rounded-2xl overflow-hidden flex flex-col border-4 border-[#450a0a] shadow-inner min-h-[280px] transition-all duration-300`}>
               
               {/* Header Preview */}
               <div className={`${themeClasses.headerBg} p-3.5 text-center space-y-1 transition-colors duration-300`}>
@@ -284,21 +285,21 @@ export default function ApplyAdminThemePage() {
                 <h4 className="text-xs font-bold leading-snug">
                   {settings.banner_title || 'หัวข้อแบนเนอร์...'}
                 </h4>
-                <p className="text-[10px] opacity-90">
+                <p className="text-[10px] opacity-90 text-[#F5F2EB]">
                   {settings.banner_subtitle || 'คำโปรย...'}
                 </p>
               </div>
 
               {/* Body Preview */}
-              <div className="p-3 flex-1 flex flex-col justify-between space-y-3 bg-white text-slate-800">
-                <div className="bg-emerald-50 border border-emerald-200 p-2 rounded-xl text-[10px] flex items-center gap-1.5 font-bold text-emerald-900">
+              <div className="p-3 flex-1 flex flex-col justify-between space-y-3 bg-[#F5F2EB] text-[#450a0a]">
+                <div className="bg-[#fffdf9] border border-[#D4AF37] p-2 rounded-xl text-[10px] flex items-center gap-1.5 font-bold text-[#450a0a]">
                   <span className={`w-3.5 h-3.5 ${themeClasses.badge} rounded-full flex items-center justify-center text-[8px]`}>1</span>
                   <span>กรอกเบอร์โทรศัพท์มือถือ</span>
                 </div>
 
                 <div className="space-y-1.5">
-                  <div className="text-[10px] text-slate-600 font-semibold">เบอร์โทรศัพท์มือถือ</div>
-                  <div className="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-[10px] font-mono text-slate-400">
+                  <div className="text-[10px] text-[#450a0a] font-semibold">เบอร์โทรศัพท์มือถือ</div>
+                  <div className="bg-white border border-[#D4AF37] rounded-lg px-2.5 py-1.5 text-[10px] font-mono text-[#450a0a]/50">
                     08x-xxx-xxxx
                   </div>
                 </div>
