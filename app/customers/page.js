@@ -359,76 +359,76 @@ export default function CustomersPage() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-gradient-to-br from-indigo-100 via-purple-100 to-pink-100 p-2 sm:p-4 lg:p-6 font-sans text-slate-800 text-base box-border overflow-x-hidden">
+    <div className="min-h-screen w-full bg-[#F5F2EB] p-2 sm:p-4 lg:p-6 font-sans text-[#450a0a] text-base box-border overflow-x-hidden">
       <div className="max-w-6xl mx-auto space-y-4 sm:space-y-6">
         
         {/* Header */}
-        <div className="bg-gradient-to-r from-purple-800 via-fuchsia-700 to-pink-600 border border-purple-300/50 p-3 sm:p-6 rounded-2xl sm:rounded-3xl shadow-xl flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-3 sm:gap-4 text-white">
+        <div className="bg-gradient-to-r from-[#450a0a] via-[#800000] to-[#5c0e0e] border-2 border-[#D4AF37] p-3 sm:p-6 rounded-2xl sm:rounded-3xl shadow-xl flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-3 sm:gap-4 text-[#F5F2EB]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white/20 border border-white/30 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0">
-              <User className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+            <div className="w-10 h-10 sm:w-12 sm:h-12 bg-[#D4AF37]/20 border border-[#D4AF37] rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0">
+              <User className="w-5 h-5 sm:w-6 sm:h-6 text-[#FFD700]" />
             </div>
             <div>
-              <h1 className="text-base sm:text-2xl font-black text-white drop-shadow-sm">รายชื่อลูกหนี้ทั้งหมด (รายบุคคล)</h1>
-              <p className="text-[10px] sm:text-xs text-purple-100">คลิกที่ชื่อลูกค้าเพื่อดูประวัติและรายละเอียดทั้งหมด</p>
+              <h1 className="text-base sm:text-2xl font-black text-[#FFD700] drop-shadow-sm">รายชื่อลูกหนี้ทั้งหมด (รายบุคคล)</h1>
+              <p className="text-[10px] sm:text-xs text-[#F5F2EB]/80">คลิกที่ชื่อลูกค้าเพื่อดูประวัติและรายละเอียดทั้งหมด</p>
             </div>
           </div>
 
           <div className="relative w-full lg:w-72">
-            <Search className="w-4 h-4 text-purple-200 absolute left-3 top-1/2 -translate-y-1/2 z-10" />
+            <Search className="w-4 h-4 text-[#FFD700] absolute left-3 top-1/2 -translate-y-1/2 z-10" />
             <input 
               type="text"
               placeholder="ค้นหาชื่อ, เบอร์โทร..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-purple-950/40 border border-purple-300/40 rounded-xl pl-9 pr-3 py-2.5 sm:py-2 text-base sm:text-sm text-white outline-none focus:border-white placeholder:text-purple-200/70"
+              className="w-full bg-[#2b0505]/70 border border-[#D4AF37] rounded-xl pl-9 pr-3 py-2.5 sm:py-2 text-base sm:text-sm text-[#F5F2EB] outline-none focus:border-[#FFD700] placeholder:text-[#F5F2EB]/60"
             />
           </div>
         </div>
 
         {/* Content List */}
-        <div className="bg-white/90 backdrop-blur-md border border-purple-200 rounded-2xl sm:rounded-3xl p-3 sm:p-5 shadow-xl space-y-4">
-          <h3 className="text-sm font-black text-slate-800 flex items-center gap-2 border-b border-purple-100 pb-3">
-            <FileText className="w-4 h-4 text-purple-700" />
+        <div className="bg-[#fffdf9] border-2 border-[#D4AF37]/70 rounded-2xl sm:rounded-3xl p-3 sm:p-5 shadow-md space-y-4">
+          <h3 className="text-sm font-black text-[#450a0a] flex items-center gap-2 border-b border-[#D4AF37]/40 pb-3">
+            <FileText className="w-4 h-4 text-[#800000]" />
             <span>รายชื่อลูกค้าทั้งหมด ({filteredCustomers.length} คน)</span>
           </h3>
 
           {loading ? (
-            <div className="text-center py-12 text-slate-400 text-xs">กำลังโหลดข้อมูล...</div>
+            <div className="text-center py-12 text-[#450a0a]/50 text-xs">กำลังโหลดข้อมูล...</div>
           ) : filteredCustomers.length === 0 ? (
-            <div className="text-center py-12 text-slate-400 text-xs">ไม่พบข้อมูลลูกค้าในระบบ</div>
+            <div className="text-center py-12 text-[#450a0a]/50 text-xs">ไม่พบข้อมูลลูกค้าในระบบ</div>
           ) : (
             <div className="space-y-3">
               {filteredCustomers.map((cust, idx) => (
-                <div key={idx} className="bg-purple-50/40 border border-purple-200 hover:border-purple-400 rounded-xl sm:rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 transition-all">
+                <div key={idx} className="bg-[#F5F2EB]/70 border border-[#D4AF37]/60 hover:border-[#800000] rounded-xl sm:rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 transition-all">
                   
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <User className="w-4 h-4 text-purple-700" />
+                      <User className="w-4 h-4 text-[#800000]" />
                       <span 
                         onClick={() => {
                           setSelectedCustomerName(cust.full_name);
                           setCustomerProfileModalOpen(true);
                         }}
-                        className="text-sm sm:text-base font-black text-slate-900 hover:text-purple-700 underline cursor-pointer transition-colors"
+                        className="text-sm sm:text-base font-black text-[#450a0a] hover:text-[#800000] underline cursor-pointer transition-colors"
                         title="คลิกเพื่อดูประวัติ"
                       >
                         {cust.full_name} 🔍
                       </span>
                     </div>
-                    <p className="text-[10px] sm:text-xs text-slate-500">
-                      เบอร์โทร: <span className="font-mono font-bold text-slate-700">{cust.phone || '-'}</span> | ธนาคาร: {cust.bank_name || '-'} ({cust.account_number || '-'})
+                    <p className="text-[10px] sm:text-xs text-[#450a0a]/75">
+                      เบอร์โทร: <span className="font-mono font-bold text-[#450a0a]">{cust.phone || '-'}</span> | ธนาคาร: {cust.bank_name || '-'} ({cust.account_number || '-'})
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-4 bg-white px-3 sm:px-4 py-2.5 rounded-xl border border-purple-100 w-full sm:w-auto justify-between sm:justify-end text-xs">
+                  <div className="flex items-center gap-4 bg-[#fffdf9] px-3 sm:px-4 py-2.5 rounded-xl border border-[#D4AF37]/60 w-full sm:w-auto justify-between sm:justify-end text-xs">
                     <div>
-                      <span className="text-[10px] text-slate-400 block">ยอดกู้รวม:</span>
-                      <span className="font-mono font-bold text-purple-700 text-sm">฿{cust.totalBorrowed.toLocaleString()}</span>
+                      <span className="text-[10px] text-[#450a0a]/60 block">ยอดกู้รวม:</span>
+                      <span className="font-mono font-bold text-[#450a0a] text-sm">฿{cust.totalBorrowed.toLocaleString()}</span>
                     </div>
-                    <div className="border-l pl-4 border-slate-200">
-                      <span className="text-[10px] text-slate-400 block">หนี้คงเหลือรวม:</span>
-                      <span className="font-mono font-bold text-amber-600 text-sm">฿{cust.totalRemaining.toLocaleString()}</span>
+                    <div className="border-l pl-4 border-[#D4AF37]/50">
+                      <span className="text-[10px] text-[#450a0a]/60 block">หนี้คงเหลือรวม:</span>
+                      <span className="font-mono font-bold text-[#800000] text-sm">฿{cust.totalRemaining.toLocaleString()}</span>
                     </div>
                   </div>
 
@@ -472,17 +472,17 @@ export default function CustomersPage() {
 
       {/* ================= MODAL แก้ไขข้อมูลลูกค้า ================= */}
       {editCustomerModalOpen && (
-        <div className="fixed inset-0 bg-sky-950/40 backdrop-blur-sm z-50 flex items-center justify-center p-3">
-          <div className="bg-sky-50 border-2 border-sky-600 rounded-3xl max-w-sm w-full p-5 shadow-2xl space-y-4 animate-in fade-in zoom-in duration-150 text-slate-800 text-xs max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-[#2b0505]/70 backdrop-blur-sm z-50 flex items-center justify-center p-3">
+          <div className="bg-[#fffdf9] border-2 border-[#D4AF37] rounded-3xl max-w-sm w-full p-5 shadow-2xl space-y-4 animate-in fade-in zoom-in duration-150 text-[#450a0a] text-xs max-h-[90vh] overflow-y-auto">
             
-            <div className="flex justify-between items-center pb-1">
-              <h3 className="font-black text-sky-900 text-sm flex items-center gap-1.5">
+            <div className="flex justify-between items-center pb-1 border-b border-[#D4AF37]/40">
+              <h3 className="font-black text-[#800000] text-sm flex items-center gap-1.5">
                 <span>✏️</span> แก้ไขข้อมูลลูกค้า
               </h3>
               <button 
                 type="button"
                 onClick={() => setEditCustomerModalOpen(false)} 
-                className="w-7 h-7 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold flex items-center justify-center transition-colors cursor-pointer"
+                className="w-7 h-7 rounded-full bg-[#F5F2EB] hover:bg-[#D4AF37]/30 text-[#450a0a] font-bold flex items-center justify-center transition-colors cursor-pointer"
               >
                 ✕
               </button>
@@ -490,43 +490,43 @@ export default function CustomersPage() {
 
             <form onSubmit={handleSaveCustomerInfo} className="space-y-3">
               <div>
-                <label className="block text-sky-900 font-bold mb-1">ชื่อ-นามสกุล *</label>
+                <label className="block text-[#450a0a] font-bold mb-1">ชื่อ-นามสกุล *</label>
                 <input 
                   type="text" 
                   required
                   value={editName}
                   onChange={(e) => setEditName(e.target.value)}
-                  className="w-full bg-white border border-sky-300 rounded-xl px-3.5 py-2.5 text-base sm:text-xs outline-none focus:border-sky-600 text-slate-900 font-bold shadow-sm"
+                  className="w-full bg-white border border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-base sm:text-xs outline-none focus:border-[#800000] text-[#450a0a] font-bold shadow-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-sky-900 font-bold mb-1">เบอร์โทรศัพท์</label>
+                <label className="block text-[#450a0a] font-bold mb-1">เบอร์โทรศัพท์</label>
                 <input 
                   type="text" 
                   value={editPhone}
                   onChange={(e) => setEditPhone(e.target.value)}
-                  className="w-full bg-white border border-sky-300 rounded-xl px-3.5 py-2.5 text-base sm:text-xs outline-none focus:border-sky-600 font-mono text-slate-900 shadow-sm"
+                  className="w-full bg-white border border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-base sm:text-xs outline-none focus:border-[#800000] font-mono text-[#450a0a] shadow-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-sky-900 font-bold mb-1">ลิงก์ Facebook</label>
+                <label className="block text-[#450a0a] font-bold mb-1">ลิงก์ Facebook</label>
                 <input 
                   type="text" 
                   value={editFacebook}
                   onChange={(e) => setEditFacebook(e.target.value)}
                   placeholder="facebook.com/username"
-                  className="w-full bg-white border border-sky-300 rounded-xl px-3.5 py-2.5 text-base sm:text-xs outline-none focus:border-sky-600 text-slate-900 shadow-sm"
+                  className="w-full bg-white border border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-base sm:text-xs outline-none focus:border-[#800000] text-[#450a0a] shadow-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-sky-900 font-bold mb-1">ธนาคาร</label>
+                <label className="block text-[#450a0a] font-bold mb-1">ธนาคาร</label>
                 <select
                   value={editBankName}
                   onChange={(e) => setEditBankName(e.target.value)}
-                  className="w-full bg-white border border-sky-300 rounded-xl px-3.5 py-2.5 text-base sm:text-xs outline-none focus:border-sky-600 text-slate-900 font-bold shadow-sm"
+                  className="w-full bg-white border border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-base sm:text-xs outline-none focus:border-[#800000] text-[#450a0a] font-bold shadow-sm"
                 >
                   <option value="">-- เลือกธนาคาร --</option>
                   <option value="ธนาคารทหารไทยธนชาติ (TTB)">ธนาคารทหารไทยธนชาติ (TTB)</option>
@@ -544,13 +544,13 @@ export default function CustomersPage() {
               </div>
 
               <div>
-                <label className="block text-sky-900 font-bold mb-1">เลขบัญชี / พร้อมเพย์</label>
+                <label className="block text-[#450a0a] font-bold mb-1">เลขบัญชี / พร้อมเพย์</label>
                 <input 
                   type="text" 
                   value={editAccountNumber}
                   onChange={(e) => setEditAccountNumber(e.target.value)}
                   placeholder="เช่น 1234567890 หรือเบอร์โทรพร้อมเพย์"
-                  className="w-full bg-white border border-sky-300 rounded-xl px-3.5 py-2.5 text-base sm:text-xs outline-none focus:border-sky-600 font-mono text-slate-900 shadow-sm"
+                  className="w-full bg-white border border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-base sm:text-xs outline-none focus:border-[#800000] font-mono text-[#450a0a] shadow-sm"
                 />
               </div>
 
@@ -558,13 +558,13 @@ export default function CustomersPage() {
                 <button
                   type="button"
                   onClick={() => setEditCustomerModalOpen(false)}
-                  className="px-4 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl transition-colors cursor-pointer text-xs"
+                  className="px-4 py-2.5 bg-[#F5F2EB] hover:bg-[#D4AF37]/25 text-[#450a0a] border border-[#D4AF37]/60 font-bold rounded-xl transition-colors cursor-pointer text-xs"
                 >
                   ยกเลิก
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl shadow-md transition-colors cursor-pointer text-xs"
+                  className="px-5 py-2.5 bg-[#800000] hover:bg-[#450a0a] text-[#FFD700] border border-[#D4AF37] font-bold rounded-xl shadow-md transition-colors cursor-pointer text-xs"
                 >
                   บันทึก
                 </button>
@@ -576,41 +576,41 @@ export default function CustomersPage() {
 
       {/* ================= MODAL บันทึกรับชำระเงินแบบ 3 เงื่อนไข ================= */}
       {paymentModalOpen && selectedPaymentLoan && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-3">
-          <div className="bg-white rounded-2xl sm:rounded-3xl w-[92%] max-w-sm p-4 sm:p-5 shadow-2xl space-y-3 animate-in fade-in zoom-in duration-150 max-h-[85vh] overflow-y-auto text-xs">
+        <div className="fixed inset-0 bg-[#2b0505]/70 backdrop-blur-sm z-50 flex items-center justify-center p-3">
+          <div className="bg-[#fffdf9] border-2 border-[#D4AF37] rounded-2xl sm:rounded-3xl w-[92%] max-w-sm p-4 sm:p-5 shadow-2xl space-y-3 animate-in fade-in zoom-in duration-150 max-h-[85vh] overflow-y-auto text-xs text-[#450a0a]">
             
-            <div className="flex justify-between items-center border-b border-purple-100 pb-2">
+            <div className="flex justify-between items-center border-b border-[#D4AF37]/50 pb-2">
               <div className="flex items-center gap-2">
-                <span className="w-7 h-7 rounded-xl bg-purple-100 flex items-center justify-center text-purple-700 font-bold text-xs">💵</span>
-                <h3 className="font-black text-purple-900 text-xs sm:text-sm">
-                  บันทึกรับชำระ: <span className="font-mono text-purple-700">{selectedPaymentLoan.bill_code}</span>
+                <span className="w-7 h-7 rounded-xl bg-[#F5F2EB] border border-[#D4AF37] flex items-center justify-center text-[#800000] font-bold text-xs">💵</span>
+                <h3 className="font-black text-[#450a0a] text-xs sm:text-sm">
+                  บันทึกรับชำระ: <span className="font-mono text-[#800000]">{selectedPaymentLoan.bill_code}</span>
                 </h3>
               </div>
               <button 
                 type="button"
                 onClick={() => setPaymentModalOpen(false)}
-                className="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-xs cursor-pointer"
+                className="w-7 h-7 rounded-full bg-[#F5F2EB] hover:bg-[#D4AF37]/30 text-[#450a0a] flex items-center justify-center font-bold text-xs cursor-pointer"
               >
                 ✕
               </button>
             </div>
 
-            <div className="bg-purple-50/70 border border-purple-200 rounded-xl p-3 space-y-1 font-medium text-slate-700 text-[11px]">
-              <div>ลูกค้า: <span className="font-bold text-slate-900">{selectedPaymentLoan.full_name}</span></div>
-              <div>ประเภท: <span className="font-bold text-purple-700">{selectedPaymentLoan.loan_type || '-'}</span></div>
-              <div className="flex justify-between items-center border-t border-purple-200/60 pt-1 mt-1">
-                <span>ยอดคงเหลือ: <span className="font-mono font-bold text-amber-600">฿{Number(selectedPaymentLoan.remaining_principal || selectedPaymentLoan.principal_amount || 0).toLocaleString()}</span></span>
-                <span>ดอกเบี้ยสะสม: <span className="font-mono font-bold text-[color:#ff007f]">฿{calculateAccruedInterest(selectedPaymentLoan).toLocaleString()}</span></span>
+            <div className="bg-[#F5F2EB] border border-[#D4AF37]/70 rounded-xl p-3 space-y-1 font-medium text-[#450a0a] text-[11px]">
+              <div>ลูกค้า: <span className="font-bold text-[#450a0a]">{selectedPaymentLoan.full_name}</span></div>
+              <div>ประเภท: <span className="font-bold text-[#800000]">{selectedPaymentLoan.loan_type || '-'}</span></div>
+              <div className="flex justify-between items-center border-t border-[#D4AF37]/50 pt-1 mt-1">
+                <span>ยอดคงเหลือ: <span className="font-mono font-bold text-[#450a0a]">฿{Number(selectedPaymentLoan.remaining_principal || selectedPaymentLoan.principal_amount || 0).toLocaleString()}</span></span>
+                <span>ดอกเบี้ยสะสม: <span className="font-mono font-bold text-[#800000]">฿{calculateAccruedInterest(selectedPaymentLoan).toLocaleString()}</span></span>
               </div>
             </div>
 
             <form onSubmit={handleSavePayment} className="space-y-3">
               <div>
-                <label className="block text-slate-700 font-bold mb-1">1. เลือกฟังก์ชันการใช้งาน</label>
+                <label className="block text-[#450a0a] font-bold mb-1">1. เลือกฟังก์ชันการใช้งาน</label>
                 <select
                   value={paymentMode}
                   onChange={(e) => setPaymentMode(e.target.value)}
-                  className="w-full border border-purple-300 rounded-xl px-3 py-2 text-base sm:text-xs outline-none focus:border-purple-600 bg-white font-bold text-purple-900"
+                  className="w-full border border-[#D4AF37] rounded-xl px-3 py-2 text-base sm:text-xs outline-none focus:border-[#800000] bg-white font-bold text-[#450a0a]"
                 >
                   <option value="ชำระยอดปกติ">ชำระยอดปกติ</option>
                   <option value="ส่วนลด">ส่วนลด</option>
@@ -619,7 +619,7 @@ export default function CustomersPage() {
               </div>
 
               <div>
-                <label className="block text-slate-700 font-bold mb-1">
+                <label className="block text-[#450a0a] font-bold mb-1">
                   2. {paymentMode === 'ส่วนลด' ? 'ยอดส่วนลด (บาท)' : paymentMode === 'เพิ่มปรับ' ? 'ยอดค่าปรับที่ต้องการเพิ่ม (บาท)' : 'ยอดเงินที่รับชำระ (บาท)'}
                 </label>
                 <input 
@@ -629,32 +629,32 @@ export default function CustomersPage() {
                   value={actionAmount}
                   onChange={(e) => setActionAmount(e.target.value)}
                   placeholder="0"
-                  className="w-full border border-purple-200 rounded-xl px-3 py-2 text-base sm:text-xs outline-none focus:border-purple-600 bg-purple-50/20 font-mono font-bold text-slate-900"
+                  className="w-full border border-[#D4AF37] rounded-xl px-3 py-2 text-base sm:text-xs outline-none focus:border-[#800000] bg-white font-mono font-bold text-[#450a0a]"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-700 font-bold mb-1">3. หมายเหตุ</label>
+                <label className="block text-[#450a0a] font-bold mb-1">3. หมายเหตุ</label>
                 <input 
                   type="text" 
                   value={paymentNote}
                   onChange={(e) => setPaymentNote(e.target.value)}
                   placeholder={paymentMode === 'ส่วนลด' ? 'ให้ส่วนลดพิเศษ...' : paymentMode === 'เพิ่มปรับ' ? 'ปรับค่าปรับล่าช้า...' : 'ชำระงวดประจำวัน...'}
-                  className="w-full border border-purple-200 rounded-xl px-3 py-2 text-base sm:text-xs outline-none focus:border-purple-600 bg-purple-50/20 text-slate-900"
+                  className="w-full border border-[#D4AF37] rounded-xl px-3 py-2 text-base sm:text-xs outline-none focus:border-[#800000] bg-white text-[#450a0a]"
                 />
               </div>
 
-              <div className="pt-2 border-t border-purple-100 flex gap-2 justify-end">
+              <div className="pt-2 border-t border-[#D4AF37]/50 flex gap-2 justify-end">
                 <button
                   type="button"
                   onClick={() => setPaymentModalOpen(false)}
-                  className="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl cursor-pointer"
+                  className="px-3 py-2 bg-[#F5F2EB] hover:bg-[#D4AF37]/25 text-[#450a0a] border border-[#D4AF37]/60 font-bold rounded-xl cursor-pointer"
                 >
                   ยกเลิก
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-purple-700 hover:bg-purple-600 text-white font-bold rounded-xl shadow-md cursor-pointer"
+                  className="px-4 py-2 bg-[#800000] hover:bg-[#450a0a] text-[#FFD700] border border-[#D4AF37] font-bold rounded-xl shadow-md cursor-pointer"
                 >
                   ยืนยันทำรายการ
                 </button>
