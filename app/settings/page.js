@@ -102,38 +102,38 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-gradient-to-br from-indigo-100 via-purple-100 to-pink-100 p-4 sm:p-6 font-sans text-slate-800">
+    <div className="min-h-screen w-full bg-[#F5F2EB] p-4 sm:p-6 font-sans text-[#450a0a]">
       <div className="max-w-4xl mx-auto space-y-6">
         
         {/* Header */}
-        <div className="bg-gradient-to-r from-purple-800 via-fuchsia-700 to-pink-600 p-6 rounded-3xl shadow-xl flex items-center gap-4 text-white">
-          <div className="w-12 h-12 bg-white/20 border border-white/30 rounded-2xl flex items-center justify-center shrink-0">
-            <Settings className="w-6 h-6 text-white" />
+        <div className="bg-gradient-to-r from-[#450a0a] via-[#800000] to-[#5c0e0e] border-2 border-[#D4AF37] p-6 rounded-3xl shadow-xl flex items-center gap-4 text-[#F5F2EB]">
+          <div className="w-12 h-12 bg-[#D4AF37]/20 border border-[#D4AF37] rounded-2xl flex items-center justify-center shrink-0">
+            <Settings className="w-6 h-6 text-[#FFD700]" />
           </div>
           <div>
-            <h1 className="text-xl sm:text-2xl font-black">ตั้งค่าระบบหลังบ้าน</h1>
-            <p className="text-xs text-purple-100">จัดการความปลอดภัย สำรองข้อมูล และควบคุมการเปิด-ปิดระบบหน้าบ้าน</p>
+            <h1 className="text-xl sm:text-2xl font-black text-[#FFD700]">ตั้งค่าระบบหลังบ้าน</h1>
+            <p className="text-xs text-[#F5F2EB]/80">จัดการความปลอดภัย สำรองข้อมูล และควบคุมการเปิด-ปิดระบบหน้าบ้าน</p>
           </div>
         </div>
 
         {/* ควบคุมลิงก์หน้าบ้าน */}
-        <div className="bg-white/90 backdrop-blur-md border border-purple-200 rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
-          <div className="flex items-center gap-2 border-b border-purple-100 pb-3">
-            <Globe className="w-5 h-5 text-purple-700" />
-            <h3 className="text-sm font-black text-slate-800">ควบคุมลิงก์หน้าบ้านสมาชิก (Apply Page)</h3>
+        <div className="bg-[#fffdf9] border-2 border-[#D4AF37]/70 rounded-3xl p-5 sm:p-6 shadow-md space-y-4">
+          <div className="flex items-center gap-2 border-b border-[#D4AF37]/40 pb-3">
+            <Globe className="w-5 h-5 text-[#800000]" />
+            <h3 className="text-sm font-black text-[#450a0a]">ควบคุมลิงก์หน้าบ้านสมาชิก (Apply Page)</h3>
           </div>
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-purple-50/50 p-4 rounded-2xl border border-purple-100">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#F5F2EB]/70 p-4 rounded-2xl border border-[#D4AF37]/50">
             <div>
-              <span className="font-bold text-xs text-slate-900 block">สถานะการเปิดรับสมัครผ่านหน้าเว็บ</span>
-              <span className="text-[11px] text-slate-500">หากปิดการใช้งาน ลูกค้าจะไม่สามารถส่งคำขอกู้ผ่านหน้า apply ได้</span>
+              <span className="font-bold text-xs text-[#450a0a] block">สถานะการเปิดรับสมัครผ่านหน้าเว็บ</span>
+              <span className="text-[11px] text-[#450a0a]/65">หากปิดการใช้งาน ลูกค้าจะไม่สามารถส่งคำขอกู้ผ่านหน้า apply ได้</span>
             </div>
             <button
               onClick={handleToggleFrontend}
               disabled={loadingToggle}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer disabled:opacity-50 ${
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer disabled:opacity-50 border ${
                 isFrontendOpen 
-                  ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-md' 
-                  : 'bg-rose-600 hover:bg-rose-700 text-white shadow-md'
+                  ? 'bg-[#800000] hover:bg-[#450a0a] text-[#FFD700] border-[#D4AF37] shadow-md' 
+                  : 'bg-[#450a0a] hover:bg-[#2b0505] text-[#F5F2EB] border-[#D4AF37]/70 shadow-md'
               }`}
             >
               {loadingToggle ? 'กำลังบันทึก...' : isFrontendOpen ? '🟢 เปิดใช้งานอยู่ (คลิกเพื่อปิด)' : '🔴 ปิดใช้งานอยู่ (คลิกเพื่อเปิด)'}
@@ -142,20 +142,20 @@ export default function SettingsPage() {
         </div>
 
         {/* สำรองข้อมูล */}
-        <div className="bg-white/90 backdrop-blur-md border border-purple-200 rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
-          <div className="flex items-center gap-2 border-b border-purple-100 pb-3">
-            <Database className="w-5 h-5 text-purple-700" />
-            <h3 className="text-sm font-black text-slate-800">สำรองข้อมูลฐานข้อมูล (Supabase Backup)</h3>
+        <div className="bg-[#fffdf9] border-2 border-[#D4AF37]/70 rounded-3xl p-5 sm:p-6 shadow-md space-y-4">
+          <div className="flex items-center gap-2 border-b border-[#D4AF37]/40 pb-3">
+            <Database className="w-5 h-5 text-[#800000]" />
+            <h3 className="text-sm font-black text-[#450a0a]">สำรองข้อมูลฐานข้อมูล (Supabase Backup)</h3>
           </div>
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-purple-50/50 p-4 rounded-2xl border border-purple-100">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#F5F2EB]/70 p-4 rounded-2xl border border-[#D4AF37]/50">
             <div>
-              <span className="font-bold text-xs text-slate-900 block">ดาวน์โหลดข้อมูลดิบทั้งหมด (.JSON)</span>
-              <span className="text-[11px] text-slate-500">สำรองข้อมูลตารางสัญญากู้ (loans) และประวัติการชำระ (payments) เก็บไว้ในเครื่องคอมพิวเตอร์</span>
+              <span className="font-bold text-xs text-[#450a0a] block">ดาวน์โหลดข้อมูลดิบทั้งหมด (.JSON)</span>
+              <span className="text-[11px] text-[#450a0a]/65">สำรองข้อมูลตารางสัญญากู้ (loans) และประวัติการชำระ (payments) เก็บไว้ในเครื่องคอมพิวเตอร์</span>
             </div>
             <button
               onClick={handleBackupData}
               disabled={backupLoading}
-              className="px-4 py-2.5 bg-purple-700 hover:bg-purple-800 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow-md transition-all cursor-pointer disabled:opacity-50 shrink-0"
+              className="px-4 py-2.5 bg-[#800000] hover:bg-[#450a0a] text-[#FFD700] border border-[#D4AF37] rounded-xl text-xs font-bold flex items-center gap-2 shadow-md transition-all cursor-pointer disabled:opacity-50 shrink-0"
             >
               <Download className="w-4 h-4" />
               <span>{backupLoading ? 'กำลังสำรองข้อมูล...' : 'ดาวน์โหลดไฟล์สำรองข้อมูล'}</span>
@@ -164,55 +164,55 @@ export default function SettingsPage() {
         </div>
 
         {/* เปลี่ยนรหัสผ่าน */}
-        <div className="bg-white/90 backdrop-blur-md border border-purple-200 rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
-          <div className="flex items-center gap-2 border-b border-purple-100 pb-3">
-            <Lock className="w-5 h-5 text-purple-700" />
-            <h3 className="text-sm font-black text-slate-800">เปลี่ยนรหัสผ่านแอดมิน / การเข้าสู่ระบบ</h3>
+        <div className="bg-[#fffdf9] border-2 border-[#D4AF37]/70 rounded-3xl p-5 sm:p-6 shadow-md space-y-4">
+          <div className="flex items-center gap-2 border-b border-[#D4AF37]/40 pb-3">
+            <Lock className="w-5 h-5 text-[#800000]" />
+            <h3 className="text-sm font-black text-[#450a0a]">เปลี่ยนรหัสผ่านแอดมิน / การเข้าสู่ระบบ</h3>
           </div>
           <form onSubmit={handlePasswordChange} className="space-y-3">
             {passwordMsg.text && (
-              <div className={`p-3 rounded-xl text-xs font-semibold ${passwordMsg.type === 'error' ? 'bg-rose-100 text-rose-700 border border-rose-200' : 'bg-emerald-100 text-emerald-700 border border-emerald-200'}`}>
+              <div className={`p-3 rounded-xl text-xs font-semibold border ${passwordMsg.type === 'error' ? 'bg-[#800000]/10 text-[#800000] border-[#800000]' : 'bg-[#F5F2EB] text-[#450a0a] border-[#D4AF37]'}`}>
                 {passwordMsg.text}
               </div>
             )}
             <div>
-              <label className="text-[11px] font-bold text-slate-600 block mb-1">รหัสผ่านปัจจุบัน</label>
+              <label className="text-[11px] font-bold text-[#450a0a]/80 block mb-1">รหัสผ่านปัจจุบัน</label>
               <input 
                 type="password"
                 placeholder="••••••••"
                 value={oldPassword}
                 onChange={(e) => setOldPassword(e.target.value)}
-                className="w-full bg-purple-50/50 border border-purple-200 rounded-xl px-3 py-2 text-xs outline-none focus:border-purple-600"
+                className="w-full bg-white border border-[#D4AF37] rounded-xl px-3 py-2 text-xs text-[#450a0a] outline-none focus:border-[#800000]"
               />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-[11px] font-bold text-slate-600 block mb-1">รหัสผ่านใหม่</label>
+                <label className="text-[11px] font-bold text-[#450a0a]/80 block mb-1">รหัสผ่านใหม่</label>
                 <input 
                   type="password"
                   placeholder="••••••••"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full bg-purple-50/50 border border-purple-200 rounded-xl px-3 py-2 text-xs outline-none focus:border-purple-600"
+                  className="w-full bg-white border border-[#D4AF37] rounded-xl px-3 py-2 text-xs text-[#450a0a] outline-none focus:border-[#800000]"
                 />
               </div>
               <div>
-                <label className="text-[11px] font-bold text-slate-600 block mb-1">ยืนยันรหัสผ่านใหม่</label>
+                <label className="text-[11px] font-bold text-[#450a0a]/80 block mb-1">ยืนยันรหัสผ่านใหม่</label>
                 <input 
                   type="password"
                   placeholder="••••••••"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full bg-purple-50/50 border border-purple-200 rounded-xl px-3 py-2 text-xs outline-none focus:border-purple-600"
+                  className="w-full bg-white border border-[#D4AF37] rounded-xl px-3 py-2 text-xs text-[#450a0a] outline-none focus:border-[#800000]"
                 />
               </div>
             </div>
             <div className="pt-2 flex justify-end">
               <button
                 type="submit"
-                className="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold shadow-md transition-all cursor-pointer flex items-center gap-1.5"
+                className="px-5 py-2.5 bg-[#450a0a] hover:bg-[#800000] text-[#FFD700] border border-[#D4AF37] rounded-xl text-xs font-bold shadow-md transition-all cursor-pointer flex items-center gap-1.5"
               >
-                <Shield className="w-4 h-4 text-purple-400" />
+                <Shield className="w-4 h-4 text-[#FFD700]" />
                 <span>บันทึกรหัสผ่านใหม่</span>
               </button>
             </div>
