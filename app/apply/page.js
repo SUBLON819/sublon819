@@ -46,7 +46,7 @@ export default function ApplyPage() {
   const [siteConfig, setSiteConfig] = useState({
     banner_title: 'สมัครขอสินเชื่อออนไลน์ SUBLON819',
     banner_subtitle: 'อนุมัติไว ได้เงินจริง ขั้นตอนง่ายๆ ในไม่กี่นาที',
-    theme_color: 'emerald',
+    theme_color: 'crimson-gold',
     line_contact: '@306fgwvw',
   });
 
@@ -168,55 +168,55 @@ export default function ApplyPage() {
     }
   };
 
-  // 🟢⚪ ปรับแต่งธีมสีเขียว / ขาว สไตล์กสิกรไทย
+  // 🔴🟡 ปรับแต่งธีมสีแดง-ทอง-ครีม
   const getThemeClasses = (color) => {
     switch (color) {
       case 'purple':
         return {
-          pageBg: 'from-purple-950 via-slate-900 to-indigo-950 text-white',
-          cardBg: 'bg-slate-900/90 text-slate-200 border-white/10',
-          badge: 'bg-amber-500 text-purple-950 font-black',
-          button: 'bg-gradient-to-r from-purple-700 to-indigo-600 hover:from-purple-600 hover:to-indigo-500 text-white',
-          headerBg: 'bg-[#4B1979] text-white',
-          inputBg: 'bg-white/5 text-white border-white/10 placeholder-slate-500',
+          pageBg: 'from-[#450a0a] via-[#800000] to-[#450a0a] text-[#450a0a]',
+          cardBg: 'bg-[#fffdf9]/95 text-[#450a0a] border-[#D4AF37]',
+          badge: 'bg-[#800000] text-[#FFD700] font-black',
+          button: 'bg-gradient-to-r from-[#800000] to-[#450a0a] hover:from-[#450a0a] hover:to-[#2b0505] text-[#FFD700] border border-[#D4AF37]',
+          headerBg: 'bg-[#800000] text-[#FFD700]',
+          inputBg: 'bg-white text-[#450a0a] border-[#D4AF37] placeholder-[#450a0a]/45',
         };
       case 'pink':
         return {
-          pageBg: 'from-pink-100 via-rose-50 to-pink-200 text-slate-800',
-          cardBg: 'bg-white text-slate-800 border-pink-200 shadow-xl',
-          badge: 'bg-pink-600 text-white font-bold',
-          button: 'bg-gradient-to-r from-pink-600 to-rose-500 hover:from-pink-500 hover:to-rose-400 text-white shadow-md',
-          headerBg: 'bg-[#E03E82] text-white',
-          inputBg: 'bg-slate-50 text-slate-900 border-slate-200 placeholder-slate-400',
+          pageBg: 'from-[#450a0a] via-[#800000] to-[#450a0a] text-[#450a0a]',
+          cardBg: 'bg-[#fffdf9] text-[#450a0a] border-[#D4AF37] shadow-xl',
+          badge: 'bg-[#800000] text-[#FFD700] font-bold',
+          button: 'bg-gradient-to-r from-[#800000] to-[#5c0e0e] hover:from-[#450a0a] hover:to-[#2b0505] text-[#FFD700] border border-[#D4AF37] shadow-md',
+          headerBg: 'bg-[#800000] text-[#FFD700]',
+          inputBg: 'bg-white text-[#450a0a] border-[#D4AF37]/70 placeholder-[#450a0a]/45',
         };
       case 'yellow':
         return {
-          pageBg: 'from-amber-100 via-yellow-50 to-orange-100 text-slate-900',
-          cardBg: 'bg-white text-slate-900 border-[#FFCC00]/60 shadow-2xl',
-          badge: 'bg-[#FFCC00] text-[#5C3D2E] font-black',
-          button: 'bg-gradient-to-r from-[#5C3D2E] to-[#452D22] hover:from-[#452D22] hover:to-[#2C1D15] text-[#FFCC00] font-black shadow-md border border-[#FFCC00]/40',
-          headerBg: 'bg-[#5C3D2E] text-[#FFCC00]',
-          inputBg: 'bg-amber-50/40 text-slate-900 border-[#FFCC00]/60 focus:border-[#FFCC00] placeholder-slate-400',
+          pageBg: 'from-[#450a0a] via-[#800000] to-[#450a0a] text-[#450a0a]',
+          cardBg: 'bg-[#fffdf9] text-[#450a0a] border-[#D4AF37] shadow-2xl',
+          badge: 'bg-[#D4AF37] text-[#450a0a] font-black',
+          button: 'bg-gradient-to-r from-[#800000] to-[#450a0a] hover:from-[#450a0a] hover:to-[#2b0505] text-[#FFD700] font-black shadow-md border border-[#D4AF37]',
+          headerBg: 'bg-[#450a0a] text-[#FFD700]',
+          inputBg: 'bg-[#F5F2EB]/60 text-[#450a0a] border-[#D4AF37] focus:border-[#800000] placeholder-[#450a0a]/45',
         };
       case 'BangkokBank':
         return {
-          pageBg: 'from-blue-950 via-slate-900 to-indigo-950 text-white',
-          cardBg: 'bg-slate-900/95 text-slate-200 border-blue-500/30 shadow-2xl',
-          badge: 'bg-blue-600 text-white font-bold',
-          button: 'bg-gradient-to-r from-blue-700 to-sky-600 hover:from-blue-600 hover:to-sky-500 text-white shadow-md',
-          headerBg: 'bg-[#003366] text-white',
-          inputBg: 'bg-white/5 text-white border-blue-500/30 placeholder-slate-500',
+          pageBg: 'from-[#450a0a] via-[#800000] to-[#450a0a] text-[#450a0a]',
+          cardBg: 'bg-[#fffdf9]/95 text-[#450a0a] border-[#D4AF37] shadow-2xl',
+          badge: 'bg-[#800000] text-[#FFD700] font-bold',
+          button: 'bg-gradient-to-r from-[#800000] to-[#450a0a] hover:from-[#450a0a] hover:to-[#2b0505] text-[#FFD700] border border-[#D4AF37] shadow-md',
+          headerBg: 'bg-[#450a0a] text-[#FFD700]',
+          inputBg: 'bg-white text-[#450a0a] border-[#D4AF37]/70 placeholder-[#450a0a]/45',
         };
       case 'kbank':
       case 'emerald':
       default:
         return {
-          pageBg: 'from-emerald-900 via-green-950 to-teal-950 text-slate-100',
-          cardBg: 'bg-white text-slate-800 border-emerald-200 shadow-2xl',
-          badge: 'bg-[#00A859] text-white font-bold',
-          button: 'bg-gradient-to-r from-[#00A859] to-[#008f4b] hover:from-[#00964e] hover:to-[#007a3f] text-white shadow-md font-bold',
-          headerBg: 'bg-[#00A859] text-white',
-          inputBg: 'bg-slate-50 text-slate-900 border-slate-300 placeholder-slate-400 focus:border-[#00A859] focus:ring-1 focus:ring-[#00A859]',
+          pageBg: 'from-[#450a0a] via-[#800000] to-[#450a0a] text-[#450a0a]',
+          cardBg: 'bg-[#fffdf9] text-[#450a0a] border-[#D4AF37] shadow-2xl',
+          badge: 'bg-[#800000] text-[#FFD700] font-bold',
+          button: 'bg-gradient-to-r from-[#800000] to-[#450a0a] hover:from-[#450a0a] hover:to-[#2b0505] text-[#FFD700] border border-[#D4AF37] shadow-md font-bold',
+          headerBg: 'bg-[#800000] text-[#FFD700]',
+          inputBg: 'bg-white text-[#450a0a] border-[#D4AF37] placeholder-[#450a0a]/45 focus:border-[#800000] focus:ring-1 focus:ring-[#800000]',
         };
     }
   };
@@ -507,10 +507,10 @@ export default function ApplyPage() {
 
   if (checkingSystem) {
     return (
-      <div className="min-h-screen bg-emerald-50 flex items-center justify-center p-4 font-sans text-emerald-900">
+      <div className="min-h-screen bg-[#F5F2EB] flex items-center justify-center p-4 font-sans text-[#450a0a]">
         <div className="text-center space-y-3">
-          <Loader2 className="w-8 h-8 animate-spin text-[#00A859] mx-auto" />
-          <p className="text-xs text-slate-500">กำลังตรวจสอบสถานะระบบ...</p>
+          <Loader2 className="w-8 h-8 animate-spin text-[#800000] mx-auto" />
+          <p className="text-xs text-[#450a0a]/70">กำลังตรวจสอบสถานะระบบ...</p>
         </div>
       </div>
     );
@@ -518,18 +518,18 @@ export default function ApplyPage() {
 
   if (!isSystemOpen) {
     return (
-      <div className="min-h-screen bg-emerald-50 flex items-center justify-center p-4 font-sans text-slate-800">
-        <div className="bg-white border border-emerald-100 rounded-3xl p-6 sm:p-8 max-w-md w-full text-center space-y-4 shadow-xl">
-          <div className="w-16 h-16 bg-red-100 text-[#D93838] rounded-full flex items-center justify-center mx-auto">
+      <div className="min-h-screen bg-[#F5F2EB] flex items-center justify-center p-4 font-sans text-[#450a0a]">
+        <div className="bg-[#fffdf9] border border-[#D4AF37] rounded-3xl p-6 sm:p-8 max-w-md w-full text-center space-y-4 shadow-xl">
+          <div className="w-16 h-16 bg-[#800000]/15 text-[#800000] rounded-full flex items-center justify-center mx-auto">
             <AlertTriangle className="w-8 h-8 animate-pulse" />
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-800">ปิดปรับปรุงชั่วคราว</h2>
-          <p className="text-xs sm:text-sm text-slate-600">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#800000]">ปิดปรับปรุงชั่วคราว</h2>
+          <p className="text-xs sm:text-sm text-[#450a0a]/80">
             ขณะนี้ระบบปิดรับสมัครคำขอกู้ยืมชั่วคราวโดยผู้ดูแลระบบ กรุณาติดต่อแอดมินผ่าน LINE: <span className="font-bold">{siteConfig.line_contact}</span>
           </p>
           <button 
             onClick={() => window.location.reload()}
-            className="w-full py-3 bg-[#00A859] hover:bg-[#008f4b] text-white rounded-xl text-sm font-bold transition-all cursor-pointer shadow-md"
+            className="w-full py-3 bg-[#800000] hover:bg-[#450a0a] text-[#FFD700] border border-[#D4AF37] rounded-xl text-sm font-bold transition-all cursor-pointer shadow-md"
           >
             รีเฟรชหน้าจอเพื่อตรวจสอบอีกครั้ง
           </button>
@@ -540,14 +540,14 @@ export default function ApplyPage() {
 
   if (success) {
     return (
-      <div className="min-h-screen bg-emerald-50 flex items-center justify-center p-4 font-sans text-slate-800">
-        <div className="bg-white border border-emerald-100 rounded-3xl p-6 sm:p-8 max-w-md w-full text-center space-y-4 shadow-xl">
-          <CheckCircle className="w-16 h-16 text-[#00A859] mx-auto animate-bounce" />
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-800">ส่งคำขอกู้และภาพยืนยันตัวตนสำเร็จ!</h2>
-          <p className="text-xs sm:text-sm text-slate-600">ระบบบันทึกข้อมูลและภาพถ่ายคู่บัตรประชาชนเรียบร้อยแล้ว กรุณารอแอดมินตรวจสอบ</p>
+      <div className="min-h-screen bg-[#F5F2EB] flex items-center justify-center p-4 font-sans text-[#450a0a]">
+        <div className="bg-[#fffdf9] border border-[#D4AF37] rounded-3xl p-6 sm:p-8 max-w-md w-full text-center space-y-4 shadow-xl">
+          <CheckCircle className="w-16 h-16 text-[#800000] mx-auto animate-bounce" />
+          <h2 className="text-xl sm:text-2xl font-bold text-[#800000]">ส่งคำขอกู้และภาพยืนยันตัวตนสำเร็จ!</h2>
+          <p className="text-xs sm:text-sm text-[#450a0a]/80">ระบบบันทึกข้อมูลและภาพถ่ายคู่บัตรประชาชนเรียบร้อยแล้ว กรุณารอแอดมินตรวจสอบ</p>
           <button 
             onClick={() => { setSuccess(false); setStep('phone'); setPhone(''); setLocation({ lat: null, lng: null, status: '' }); }}
-            className="w-full py-3 bg-[#00A859] hover:bg-[#008f4b] text-white rounded-xl text-sm font-bold shadow-md cursor-pointer"
+            className="w-full py-3 bg-[#800000] hover:bg-[#450a0a] text-[#FFD700] border border-[#D4AF37] rounded-xl text-sm font-bold shadow-md cursor-pointer"
           >
             กลับสู่หน้าแรก
           </button>
@@ -561,39 +561,39 @@ export default function ApplyPage() {
       <div className={`${theme.cardBg} backdrop-blur-xl border rounded-3xl max-w-md w-full shadow-2xl relative z-10 overflow-hidden`}>
         
         {/* Header */}
-        <div className={`${theme.headerBg} p-5 sm:p-6 text-center space-y-1.5 border-b border-black/15 transition-colors duration-300 relative`}>
+        <div className={`${theme.headerBg} p-5 sm:p-6 text-center space-y-1.5 border-b border-[#D4AF37]/50 transition-colors duration-300 relative`}>
           <button 
             type="button"
             onClick={handleRefreshData}
             disabled={loading}
-            className="absolute top-4 right-4 px-2.5 py-1 bg-white/20 hover:bg-white/30 text-white rounded-lg text-[10px] font-bold flex items-center gap-1 transition-all cursor-pointer"
+            className="absolute top-4 right-4 px-2.5 py-1 bg-[#D4AF37]/20 hover:bg-[#D4AF37]/30 text-[#FFD700] border border-[#D4AF37]/50 rounded-lg text-[10px] font-bold flex items-center gap-1 transition-all cursor-pointer"
             title="รีเฟรชข้อมูลปัจจุบัน"
           >
             <RefreshCw className={`w-3 h-3 ${loading ? 'animate-spin' : ''}`} />
             <span>รีเฟรช</span>
           </button>
 
-          <h1 className="text-lg sm:text-2xl font-black tracking-wider leading-tight text-white">
+          <h1 className="text-lg sm:text-2xl font-black tracking-wider leading-tight text-[#FFD700]">
             {siteConfig.banner_title}
           </h1>
-          <p className="text-xs opacity-90 text-white">
+          <p className="text-xs opacity-90 text-[#F5F2EB]">
             {siteConfig.banner_subtitle}
           </p>
         </div>
 
-        <div className="p-3.5 sm:p-6 space-y-3">
+        <div className="p-3.5 sm:p-6 space-y-3 bg-[#F5F2EB]/60">
           
           {/* STEP 1: กรอกเบอร์โทรศัพท์ */}
           {step === 'phone' && (
             <form onSubmit={handlePhoneSubmit} className="space-y-3">
-              <div className="text-[11px] font-bold px-3 py-2.5 rounded-xl border border-slate-200 bg-emerald-50 text-emerald-900 flex items-center gap-2">
+              <div className="text-[11px] font-bold px-3 py-2.5 rounded-xl border border-[#D4AF37] bg-[#fffdf9] text-[#450a0a] flex items-center gap-2">
                 <span className={`w-4 h-4 ${theme.badge} rounded-full flex items-center justify-center text-[9px] shrink-0 font-bold`}>1</span>
                 <span>กรอกเบอร์โทรศัพท์มือถือ (ตรวจสอบลูกค้าเก่าอัตโนมัติ)</span>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
-                  <Phone className="w-3.5 h-3.5 text-[#00A859] shrink-0" />
+                <label className="text-xs font-semibold text-[#450a0a] flex items-center gap-1.5">
+                  <Phone className="w-3.5 h-3.5 text-[#800000] shrink-0" />
                   <span>เบอร์โทรศัพท์มือถือ</span>
                 </label>
                 <input 
@@ -621,7 +621,7 @@ export default function ApplyPage() {
                 )}
               </button>
 
-              <div className="text-center text-xs text-slate-500 pt-2 border-t border-slate-100 space-y-0.5">
+              <div className="text-center text-xs text-[#450a0a]/70 pt-2 border-t border-[#D4AF37]/40 space-y-0.5">
                 <p>สอบถามข้อมูลเพิ่มเติมผ่านเจ้าหน้าที่</p>
                 <p>
                   LINE:{' '}
@@ -629,7 +629,7 @@ export default function ApplyPage() {
                     href="https://line.me/R/ti/p/@306fgwvw" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="font-mono font-bold text-[#00A859] underline transition-colors"
+                    className="font-mono font-bold text-[#800000] underline transition-colors"
                   >
                     {siteConfig.line_contact}
                   </a>
@@ -641,26 +641,26 @@ export default function ApplyPage() {
           {/* STEP 2: พิกัด GPS */}
           {step === 'gps' && (
             <div className="space-y-3">
-              <div className="text-[11px] font-bold px-3 py-2.5 rounded-xl border border-slate-200 bg-emerald-50 text-emerald-900 flex items-center gap-2">
+              <div className="text-[11px] font-bold px-3 py-2.5 rounded-xl border border-[#D4AF37] bg-[#fffdf9] text-[#450a0a] flex items-center gap-2">
                 <span className={`w-4 h-4 ${theme.badge} rounded-full flex items-center justify-center text-[9px] shrink-0 font-bold`}>2</span>
                 <span>ระบุพิกัดตำแหน่ง GPS ปัจจุบัน ({phone})</span>
               </div>
 
-              <div className="p-4 rounded-2xl border border-slate-200 bg-slate-50 text-center space-y-3">
-                <MapPin className="w-8 h-8 text-[#00A859] mx-auto animate-pulse" />
-                <p className="text-xs text-slate-600">ระบบต้องการเข้าถึงพิกัดตำแหน่งของคุณเพื่อใช้ประกอบการอนุมัติสินเชื่อ</p>
+              <div className="p-4 rounded-2xl border border-[#D4AF37]/70 bg-[#fffdf9] text-center space-y-3">
+                <MapPin className="w-8 h-8 text-[#800000] mx-auto animate-pulse" />
+                <p className="text-xs text-[#450a0a]/80">ระบบต้องการเข้าถึงพิกัดตำแหน่งของคุณเพื่อใช้ประกอบการอนุมัติสินเชื่อ</p>
                 
-                <div className="bg-amber-50 border border-amber-200 p-3 rounded-xl text-left space-y-1.5 text-[11px] text-amber-800">
-                  <p className="font-bold flex items-center gap-1">
-                    <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                <div className="bg-[#F5F2EB] border border-[#D4AF37] p-3 rounded-xl text-left space-y-1.5 text-[11px] text-[#450a0a]">
+                  <p className="font-bold flex items-center gap-1 text-[#800000]">
+                    <AlertTriangle className="w-3.5 h-3.5 text-[#800000] shrink-0" />
                     <span>ทำไมบางครั้งถึงระบุพิกัดไม่ได้?</span>
                   </p>
-                  <p className="opacity-90 leading-relaxed text-slate-700">
+                  <p className="opacity-90 leading-relaxed text-[#450a0a]/85">
 1. เปิดเว็บผ่านแอป Facebook / LINE (ทำให้ระบบบล็อกพิกัด)<br/>
 2. ปิดบริการระบุตำแหน่ง (Location) ในมือถือ<br/>
 3. เผลอกดปฏิเสธสิทธิ์ (Block) บนเบราว์เซอร์
                   </p>
-                  <p className="pt-1 font-semibold text-amber-900">
+                  <p className="pt-1 font-semibold text-[#800000]">
                     👉 <b>วิธีแก้เบื้องต้น:</b> แนะนำให้คัดลอกลิงก์ไปเปิดในแอป **Google Chrome** หรือ **Safari** โดยตรงครับ
                   </p>
                 </div>
@@ -669,7 +669,7 @@ export default function ApplyPage() {
                   <button 
                     type="button" 
                     onClick={() => setStep('phone')} 
-                    className="w-1/3 py-3 bg-slate-200 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-300 transition-all cursor-pointer"
+                    className="w-1/3 py-3 bg-[#F5F2EB] text-[#450a0a] border border-[#D4AF37] rounded-xl text-xs font-bold hover:bg-[#D4AF37]/25 transition-all cursor-pointer"
                   >
                     ย้อนกลับ
                   </button>
@@ -693,17 +693,17 @@ export default function ApplyPage() {
                   </button>
                 </div>
 
-                <div className="pt-2 border-t border-slate-200 space-y-2">
-                  <p className="text-[11px] text-slate-500">หากลองแล้วยังไม่ได้ สามารถใช้แอปถ่ายภาพพิกัดแทนได้</p>
+                <div className="pt-2 border-t border-[#D4AF37]/40 space-y-2">
+                  <p className="text-[11px] text-[#450a0a]/65">หากลองแล้วยังไม่ได้ สามารถใช้แอปถ่ายภาพพิกัดแทนได้</p>
                   <button 
                     type="button"
                     onClick={() => {
                       setLocation({ lat: null, lng: null, status: 'ลูกค้าใช้ภาพถ่ายหน้าบ้านแทนพิกัด GPS' });
                       setStep('form');
                     }}
-                    className="w-full py-2.5 bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full py-2.5 bg-[#F5F2EB] hover:bg-[#D4AF37]/25 border border-[#D4AF37] text-[#450a0a] rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2"
                   >
-                    <Upload className="w-4 h-4 text-amber-700" />
+                    <Upload className="w-4 h-4 text-[#800000]" />
                     <span>ข้ามพิกัด & ใช้แอปถ่ายภาพหน้าบ้านแทน</span>
                   </button>
                 </div>
@@ -714,52 +714,52 @@ export default function ApplyPage() {
           {/* STEP 3 & 4: กรอกข้อมูลฟอร์มหลัก */}
           {step === 'form' && (
             <form onSubmit={handlePreSubmitForm} className="space-y-2.5">
-              <div className="text-[11px] font-bold px-3 py-2 rounded-xl border border-slate-200 bg-emerald-50 text-emerald-900 text-center">
+              <div className="text-[11px] font-bold px-3 py-2 rounded-xl border border-[#D4AF37] bg-[#fffdf9] text-[#450a0a] text-center">
                 {isOldCustomer ? '👤 ข้อมูลลูกค้าเก่า (ไม่ต้องถ่ายรูปคู่บัตรซ้ำ เปลี่ยนธนาคารหรือเลขบัญชีได้ทันที)' : '✨ กรอกข้อมูลกู้ & แนบเอกสารสำคัญ'}
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
-                  <User className="w-3.5 h-3.5 text-[#00A859] shrink-0" />
-                  <span>ชื่อ-นามสกุลจริง <span className="text-red-500">*</span></span>
+                <label className="text-xs font-semibold text-[#450a0a] flex items-center gap-1.5">
+                  <User className="w-3.5 h-3.5 text-[#800000] shrink-0" />
+                  <span>ชื่อ-นามสกุลจริง <span className="text-[#800000]">*</span></span>
                 </label>
                 <input 
                   type="text" required placeholder="กรอกชื่อ-นามสกุล..."
                   value={formData.full_name} onChange={(e) => setFormData({...formData, full_name: e.target.value})}
-                  className={`w-full ${theme.inputBg} border rounded-xl px-3 py-2.5 text-base outline-none font-bold text-slate-900`}
+                  className={`w-full ${theme.inputBg} border rounded-xl px-3 py-2.5 text-base outline-none font-bold text-[#450a0a]`}
                 />
               </div>
 
               {!isOldCustomer && (
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
-                    <Globe className="w-3.5 h-3.5 text-blue-500 shrink-0" />
-                    <span>ลิงค์ Facebook ส่วนตัว <span className="text-red-500">*</span></span>
+                  <label className="text-xs font-semibold text-[#450a0a] flex items-center gap-1.5">
+                    <Globe className="w-3.5 h-3.5 text-[#800000] shrink-0" />
+                    <span>ลิงค์ Facebook ส่วนตัว <span className="text-[#800000]">*</span></span>
                   </label>
                   <input 
                     type="url" required placeholder="https://www.facebook.com/yourname"
                     value={formData.facebook_link} onChange={(e) => setFormData({...formData, facebook_link: e.target.value})}
-                    className={`w-full ${theme.inputBg} border rounded-xl px-3 py-2.5 text-base outline-none font-mono text-slate-900`}
+                    className={`w-full ${theme.inputBg} border rounded-xl px-3 py-2.5 text-base outline-none font-mono text-[#450a0a]`}
                   />
                 </div>
               )}
 
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
-                  <DollarSign className="w-3.5 h-3.5 text-[#00A859] shrink-0" />
-                  <span>ยอดเงินที่ต้องการกู้/ยืม <span className="text-red-500">*</span></span>
+                <label className="text-xs font-semibold text-[#450a0a] flex items-center gap-1.5">
+                  <DollarSign className="w-3.5 h-3.5 text-[#800000] shrink-0" />
+                  <span>ยอดเงินที่ต้องการกู้/ยืม <span className="text-[#800000]">*</span></span>
                 </label>
                 <input 
                   type="number" required placeholder="เช่น 3000"
                   value={formData.principal_amount} onChange={(e) => setFormData({...formData, principal_amount: e.target.value})}
-                  className={`w-full ${theme.inputBg} border rounded-xl px-3 py-2.5 text-base font-bold outline-none font-mono text-slate-900`}
+                  className={`w-full ${theme.inputBg} border rounded-xl px-3 py-2.5 text-base font-bold outline-none font-mono text-[#450a0a]`}
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5 flex-wrap">
-                  <Calendar className="w-3.5 h-3.5 text-[#00A859] shrink-0" />
-                  <span>กำหนดคืน <span className="text-red-500">*</span> <span className="text-[10px] opacity-75">(ต้องมากกว่าวันกู้)</span></span>
+                <label className="text-xs font-semibold text-[#450a0a] flex items-center gap-1.5 flex-wrap">
+                  <Calendar className="w-3.5 h-3.5 text-[#800000] shrink-0" />
+                  <span>กำหนดคืน <span className="text-[#800000]">*</span> <span className="text-[10px] opacity-75">(ต้องมากกว่าวันกู้)</span></span>
                 </label>
                 <div className="flex">
                   <input 
@@ -768,7 +768,7 @@ export default function ApplyPage() {
                     min={formData.loan_date || ''}
                     value={formData.cycle_date}
                     onChange={(e) => setFormData({...formData, cycle_date: e.target.value})}
-                    className="w-auto inline-block bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-base outline-none font-mono font-bold cursor-pointer text-slate-900 focus:border-[#00A859] focus:ring-1 focus:ring-[#00A859]"
+                    className="w-auto inline-block bg-white border border-[#D4AF37] rounded-xl px-4 py-2.5 text-base outline-none font-mono font-bold cursor-pointer text-[#450a0a] focus:border-[#800000] focus:ring-1 focus:ring-[#800000]"
                     style={{ colorScheme: 'light' }}
                   />
                 </div>
@@ -776,14 +776,14 @@ export default function ApplyPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
-                    <CreditCard className="w-3.5 h-3.5 text-[#00A859] shrink-0" />
+                  <label className="text-xs font-semibold text-[#450a0a] flex items-center gap-1.5">
+                    <CreditCard className="w-3.5 h-3.5 text-[#800000] shrink-0" />
                     <span>ธนาคารรับเงิน (เปลี่ยนได้)</span>
                   </label>
                   <select
                     value={formData.bank_name} 
                     onChange={(e) => setFormData({...formData, bank_name: e.target.value})}
-                    className="w-full bg-slate-50 text-slate-900 border border-slate-300 rounded-xl px-3 py-2.5 text-base outline-none font-bold cursor-pointer focus:border-[#00A859] focus:ring-1 focus:ring-[#00A859]"
+                    className="w-full bg-white text-[#450a0a] border border-[#D4AF37] rounded-xl px-3 py-2.5 text-base outline-none font-bold cursor-pointer focus:border-[#800000] focus:ring-1 focus:ring-[#800000]"
                   >
                     <option value="ธนาคารทหารไทยธนชาติ (TTB)">ธนาคารทหารไทยธนชาติ (TTB)</option>
                     <option value="ธนาคารกสิกรไทย (KBANK)">ธนาคารกสิกรไทย (KBANK)</option>
@@ -799,24 +799,24 @@ export default function ApplyPage() {
                   </select>
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-slate-700">เลขบัญชี / พร้อมเพย์ <span className="text-red-500">*</span></label>
+                  <label className="text-xs font-semibold text-[#450a0a]">เลขบัญชี / พร้อมเพย์ <span className="text-[#800000]">*</span></label>
                   <input 
                     type="text" required placeholder="เลขบัญชี หรือเบอร์..."
                     value={formData.account_number} 
                     onChange={(e) => setFormData({...formData, account_number: e.target.value})}
-                    className={`w-full ${theme.inputBg} border rounded-xl px-3 py-2.5 text-base font-mono font-bold outline-none text-slate-900`}
+                    className={`w-full ${theme.inputBg} border rounded-xl px-3 py-2.5 text-base font-mono font-bold outline-none text-[#450a0a]`}
                   />
                 </div>
               </div>
 
               {!isOldCustomer ? (
-                <div className="space-y-1 pt-1 border-t border-slate-200">
-                  <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
-                    <Upload className="w-3.5 h-3.5 text-[#00A859] shrink-0" />
-                    <span>แนบเอกสาร (บัตรประชาชน / ภาพถ่ายพิกัดหน้าบ้าน) <span className="text-red-500">*</span></span>
+                <div className="space-y-1 pt-1 border-t border-[#D4AF37]/40">
+                  <label className="text-xs font-semibold text-[#450a0a] flex items-center gap-1.5">
+                    <Upload className="w-3.5 h-3.5 text-[#800000] shrink-0" />
+                    <span>แนบเอกสาร (บัตรประชาชน / ภาพถ่ายพิกัดหน้าบ้าน) <span className="text-[#800000]">*</span></span>
                   </label>
                   
-                  <div className="border border-slate-200 bg-slate-50 rounded-xl p-2 flex items-center justify-between gap-2">
+                  <div className="border border-[#D4AF37] bg-[#fffdf9] rounded-xl p-2 flex items-center justify-between gap-2">
                     <label className={`px-2.5 py-1.5 ${theme.badge} rounded-lg text-xs font-bold cursor-pointer transition-all shrink-0`}>
                       เลือกไฟล์
                       <input 
@@ -826,16 +826,16 @@ export default function ApplyPage() {
                         className="hidden" 
                       />
                     </label>
-                    <span className="text-xs text-slate-500 truncate text-right flex-1">{file ? file.name : 'ไม่ได้เลือกไฟล์ใด'}</span>
+                    <span className="text-xs text-[#450a0a]/65 truncate text-right flex-1">{file ? file.name : 'ไม่ได้เลือกไฟล์ใด'}</span>
                   </div>
                 </div>
               ) : (
-                <div className="bg-emerald-50 border border-emerald-200 p-2 rounded-xl text-xs text-emerald-800 text-center font-bold">
+                <div className="bg-[#fffdf9] border border-[#D4AF37] p-2 rounded-xl text-xs text-[#800000] text-center font-bold">
                   ✅ ลูกค้าเก่า: ไม่ต้องถ่ายรูปคู่บัตรซ้ำ สามารถกดส่งคำขอได้ทันที
                 </div>
               )}
 
-              <div className="border border-slate-200 bg-slate-50 p-2 rounded-xl text-[10px] text-slate-600 leading-relaxed">
+              <div className="border border-[#D4AF37]/60 bg-[#fffdf9] p-2 rounded-xl text-[10px] text-[#450a0a]/80 leading-relaxed">
                 💡 <strong>หมายเหตุ:</strong> "ข้าพเจ้ารับทราบว่าเงินกู้ยืมนี้ไม่ใช่รายได้ แต่เป็นเครดิตที่เอาไว้ใช้ในยามฉุกเฉิน..."
               </div>
 
@@ -862,7 +862,7 @@ export default function ApplyPage() {
                 )}
               </button>
 
-              <div className="text-center text-xs text-slate-500 pt-2 border-t border-slate-100 space-y-0.5">
+              <div className="text-center text-xs text-[#450a0a]/70 pt-2 border-t border-[#D4AF37]/40 space-y-0.5">
                 <p>สอบถามข้อมูลเพิ่มเติมผ่านเจ้าหน้าที่</p>
                 <p>
                   LINE:{' '}
@@ -870,7 +870,7 @@ export default function ApplyPage() {
                     href="https://line.me/R/ti/p/@306fgwvw" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="font-mono font-bold text-[#00A859] underline transition-colors"
+                    className="font-mono font-bold text-[#800000] underline transition-colors"
                   >
                     {siteConfig.line_contact}
                   </a>
@@ -887,38 +887,38 @@ export default function ApplyPage() {
         {!chatOpen ? (
           <button
             onClick={() => setChatOpen(true)}
-            className="bg-[#00A859] hover:bg-[#008f4b] text-white p-3.5 rounded-full shadow-2xl flex items-center gap-2 transition-all transform hover:scale-105 cursor-pointer border-2 border-white/20 animate-bounce"
+            className="bg-[#800000] hover:bg-[#450a0a] text-[#FFD700] p-3.5 rounded-full shadow-2xl flex items-center gap-2 transition-all transform hover:scale-105 cursor-pointer border-2 border-[#D4AF37] animate-bounce"
             title="ปรึกษาพี่ลลิล ผู้ช่วย AI"
           >
             <Bot className="w-6 h-6" />
             <span className="text-xs font-bold pr-1 hidden sm:inline">ปรึกษา "พี่ลลิล" AI</span>
           </button>
         ) : (
-          <div className="bg-white border border-slate-200 rounded-3xl w-80 sm:w-96 h-[420px] shadow-2xl flex flex-col overflow-hidden text-slate-800 animate-in fade-in zoom-in duration-200">
+          <div className="bg-[#fffdf9] border border-[#D4AF37] rounded-3xl w-80 sm:w-96 h-[420px] shadow-2xl flex flex-col overflow-hidden text-[#450a0a] animate-in fade-in zoom-in duration-200">
             {/* Header แชท */}
-            <div className="bg-[#00A859] p-3.5 flex justify-between items-center border-b border-emerald-600 text-white">
+            <div className="bg-[#800000] p-3.5 flex justify-between items-center border-b border-[#D4AF37]/50 text-[#FFD700]">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
-                  <Bot className="w-5 h-5 text-white" />
+                <div className="w-8 h-8 rounded-full bg-[#D4AF37]/20 flex items-center justify-center">
+                  <Bot className="w-5 h-5 text-[#FFD700]" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-white">พี่ลลิล (AI ผู้ช่วยดูแลระบบ)</h4>
-                  <p className="text-[10px] text-emerald-100">พร้อมช่วยเหลือตลอด 24 ชม.</p>
+                  <h4 className="text-xs font-bold text-[#FFD700]">พี่ลลิล (AI ผู้ช่วยดูแลระบบ)</h4>
+                  <p className="text-[10px] text-[#F5F2EB]/85">พร้อมช่วยเหลือตลอด 24 ชม.</p>
                 </div>
               </div>
               <button 
                 onClick={() => setChatOpen(false)}
-                className="w-8 h-8 rounded-full bg-black/10 hover:bg-black/20 text-white flex items-center justify-center transition-all cursor-pointer"
+                className="w-8 h-8 rounded-full bg-[#2b0505]/30 hover:bg-[#2b0505]/50 text-[#FFD700] flex items-center justify-center transition-all cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* กล่องข้อความแชท */}
-            <div className="flex-1 p-3 overflow-y-auto space-y-2.5 text-xs bg-slate-50">
+            <div className="flex-1 p-3 overflow-y-auto space-y-2.5 text-xs bg-[#F5F2EB]">
               {chatMessages.map((msg, index) => (
                 <div key={index} className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
-                  <div className={`max-w-[80%] p-2.5 rounded-2xl leading-relaxed ${msg.sender === 'user' ? 'bg-[#00A859] text-white rounded-br-none shadow-sm' : 'bg-white text-slate-700 rounded-bl-none border border-slate-200 shadow-sm'}`}>
+                  <div className={`max-w-[80%] p-2.5 rounded-2xl leading-relaxed ${msg.sender === 'user' ? 'bg-[#800000] text-[#FFD700] rounded-br-none shadow-sm' : 'bg-[#fffdf9] text-[#450a0a] rounded-bl-none border border-[#D4AF37]/60 shadow-sm'}`}>
                     {msg.text}
                   </div>
                 </div>
@@ -927,24 +927,24 @@ export default function ApplyPage() {
             </div>
 
             {/* ปุ่มคำถามยอดฮิตเบื้องต้น */}
-            <div className="px-3 py-1.5 bg-slate-100 border-t border-slate-200 flex gap-1 overflow-x-auto no-scrollbar text-[10px]">
-              <button onClick={() => setChatInput('กรอกเบอร์โทรยังไงคะ?')} className="bg-white hover:bg-emerald-50 text-slate-700 px-2.5 py-1 rounded-full whitespace-nowrap border border-slate-200 cursor-pointer">📱 กรอกเบอร์โทร?</button>
-              <button onClick={() => setChatInput('ระบุพิกัด GPS ไม่ได้ทำไงดี?')} className="bg-white hover:bg-emerald-50 text-slate-700 px-2.5 py-1 rounded-full whitespace-nowrap border border-slate-200 cursor-pointer">📍 พิกัด GPS ไม่ได้?</button>
-              <button onClick={() => setChatInput('ถ่ายรูปยืนยันตัวตนยังไงคะ?')} className="bg-white hover:bg-emerald-50 text-slate-700 px-2.5 py-1 rounded-full whitespace-nowrap border border-slate-200 cursor-pointer">📸 ถ่ายรูปสแกนหน้า?</button>
+            <div className="px-3 py-1.5 bg-[#F5F2EB] border-t border-[#D4AF37]/40 flex gap-1 overflow-x-auto no-scrollbar text-[10px]">
+              <button onClick={() => setChatInput('กรอกเบอร์โทรยังไงคะ?')} className="bg-[#fffdf9] hover:bg-[#D4AF37]/25 text-[#450a0a] px-2.5 py-1 rounded-full whitespace-nowrap border border-[#D4AF37]/60 cursor-pointer">📱 กรอกเบอร์โทร?</button>
+              <button onClick={() => setChatInput('ระบุพิกัด GPS ไม่ได้ทำไงดี?')} className="bg-[#fffdf9] hover:bg-[#D4AF37]/25 text-[#450a0a] px-2.5 py-1 rounded-full whitespace-nowrap border border-[#D4AF37]/60 cursor-pointer">📍 พิกัด GPS ไม่ได้?</button>
+              <button onClick={() => setChatInput('ถ่ายรูปยืนยันตัวตนยังไงคะ?')} className="bg-[#fffdf9] hover:bg-[#D4AF37]/25 text-[#450a0a] px-2.5 py-1 rounded-full whitespace-nowrap border border-[#D4AF37]/60 cursor-pointer">📸 ถ่ายรูปสแกนหน้า?</button>
             </div>
 
             {/* ช่องพิมพ์ข้อความ */}
-            <form onSubmit={handleSendChat} className="p-2.5 bg-white border-t border-slate-200 flex gap-2">
+            <form onSubmit={handleSendChat} className="p-2.5 bg-[#fffdf9] border-t border-[#D4AF37]/50 flex gap-2">
               <input 
                 type="text" 
                 placeholder="พิมพ์ถามพี่ลลิลได้เลยค่ะ..."
                 value={chatInput}
                 onChange={(e) => setChatInput(e.target.value)}
-                className="flex-1 bg-slate-100 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 outline-none placeholder-slate-400 focus:border-[#00A859]"
+                className="flex-1 bg-white border border-[#D4AF37] rounded-xl px-3 py-2 text-xs text-[#450a0a] outline-none placeholder-[#450a0a]/45 focus:border-[#800000]"
               />
               <button 
                 type="submit" 
-                className="bg-[#00A859] hover:bg-[#008f4b] p-2.5 rounded-xl text-white cursor-pointer transition-all flex items-center justify-center"
+                className="bg-[#800000] hover:bg-[#450a0a] text-[#FFD700] border border-[#D4AF37] p-2.5 rounded-xl cursor-pointer transition-all flex items-center justify-center"
               >
                 <Send className="w-4 h-4" />
               </button>
@@ -955,16 +955,16 @@ export default function ApplyPage() {
 
       {/* ================= 📸 MODAL สแกนหน้าเต็มจอ ================= */}
       {scanModalOpen && !isOldCustomer && (
-        <div className="fixed inset-0 bg-slate-950 z-50 flex flex-col items-center justify-between p-4 text-white">
+        <div className="fixed inset-0 bg-[#2b0505] z-50 flex flex-col items-center justify-between p-4 text-[#F5F2EB]">
           <div className="w-full max-w-md pt-4 text-center space-y-1">
-            <h3 className="text-base font-black text-[#00A859]">📸 ถ่ายภาพคู่บัตรประชาชน</h3>
-            <p className="text-xs text-slate-300">กรุณาถือบัตรประชาชนชิดใบหน้าให้เห็นชัดเจน ระบบจะจับภาพให้อัตโนมัติ</p>
-            <div className="bg-emerald-500/25 border border-[#00A859]/50 py-1.5 px-3 rounded-full text-xs font-bold text-emerald-200 inline-block mt-1 animate-pulse">
+            <h3 className="text-base font-black text-[#FFD700]">📸 ถ่ายภาพคู่บัตรประชาชน</h3>
+            <p className="text-xs text-[#F5F2EB]/80">กรุณาถือบัตรประชาชนชิดใบหน้าให้เห็นชัดเจน ระบบจะจับภาพให้อัตโนมัติ</p>
+            <div className="bg-[#800000]/80 border border-[#D4AF37]/60 py-1.5 px-3 rounded-full text-xs font-bold text-[#FFD700] inline-block mt-1 animate-pulse">
               {autoCaptureStatus}
             </div>
           </div>
 
-          <div className="relative w-full flex-1 max-w-lg my-3 bg-black rounded-3xl overflow-hidden flex items-center justify-center shadow-2xl border border-white/20">
+          <div className="relative w-full flex-1 max-w-lg my-3 bg-black rounded-3xl overflow-hidden flex items-center justify-center shadow-2xl border border-[#D4AF37]/50">
             {!capturedImage ? (
               <video 
                 ref={videoRef} 
@@ -984,7 +984,7 @@ export default function ApplyPage() {
               <button 
                 type="button"
                 onClick={triggerAutoCapture}
-                className="w-full py-3.5 bg-[#00A859] hover:bg-[#008f4b] text-white font-bold rounded-2xl shadow-lg cursor-pointer flex items-center justify-center gap-2 text-sm tracking-wider uppercase"
+                className="w-full py-3.5 bg-[#800000] hover:bg-[#450a0a] text-[#FFD700] border border-[#D4AF37] font-bold rounded-2xl shadow-lg cursor-pointer flex items-center justify-center gap-2 text-sm tracking-wider uppercase"
               >
                 <Camera className="w-5 h-5" /> กดถ่ายภาพทันที
               </button>
@@ -993,7 +993,7 @@ export default function ApplyPage() {
                 <button 
                   type="button"
                   onClick={startCamera}
-                  className="flex-1 py-3.5 bg-slate-700 hover:bg-slate-600 text-white font-bold rounded-2xl shadow cursor-pointer flex items-center justify-center gap-2 text-xs"
+                  className="flex-1 py-3.5 bg-[#450a0a] hover:bg-[#800000] text-[#F5F2EB] border border-[#D4AF37]/50 font-bold rounded-2xl shadow cursor-pointer flex items-center justify-center gap-2 text-xs"
                 >
                   <RefreshCw className="w-4 h-4" /> ถ่ายใหม่
                 </button>
@@ -1001,7 +1001,7 @@ export default function ApplyPage() {
                   type="button"
                   disabled={loading}
                   onClick={handleFinalSubmit}
-                  className="flex-1 py-3.5 bg-[#00A859] hover:bg-[#008f4b] disabled:bg-slate-500 text-white font-bold rounded-2xl shadow cursor-pointer flex items-center justify-center gap-2 text-xs"
+                  className="flex-1 py-3.5 bg-[#800000] hover:bg-[#450a0a] disabled:opacity-50 text-[#FFD700] border border-[#D4AF37] font-bold rounded-2xl shadow cursor-pointer flex items-center justify-center gap-2 text-xs"
                 >
                   <CheckCircle className="w-4 h-4" /> {loading ? 'กำลังส่งข้อมูล...' : 'ยืนยันรูปนี้และส่งคำขอ'}
                 </button>
@@ -1011,7 +1011,7 @@ export default function ApplyPage() {
             <button 
               type="button"
               onClick={stopCamera}
-              className="w-full py-2 bg-transparent hover:bg-white/10 text-slate-400 hover:text-white rounded-xl text-xs transition-all cursor-pointer"
+              className="w-full py-2 bg-transparent hover:bg-[#800000]/30 text-[#F5F2EB]/70 hover:text-[#FFD700] rounded-xl text-xs transition-all cursor-pointer"
             >
               ยกเลิก / กลับไปแก้ไขฟอร์ม
             </button>
